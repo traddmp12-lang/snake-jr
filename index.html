@@ -33,7 +33,7 @@ button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);bo
 <p class="hint">Mover: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> o <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> · Pausar: <kbd>Espacio</kbd></p>
 </section>
 </main>
-<audio id="music" src="faa.mp4" loop preload="none"></audio>
+<audio id="music" src="background-music.mp3" loop preload="metadata"></audio>
 <audio id="loseSound" src="faaah.mp3" preload="auto"></audio>
 <script>
 (()=>{
@@ -42,7 +42,7 @@ const SIZE=600,CELL=24,COUNT=SIZE/CELL;
 let snake,dir,nextDir,food,score,timer=null,running=false,over=false,step=115;
 let best=Number(localStorage.getItem('neonSnakeBest')||0);
 $('best').textContent=best;
-const music=$('music'),loseSound=$('loseSound');
+const music=$('music'),loseSound=$('loseSound');\nmusic.volume=0.35;
 // Lluvia Matrix descendente: columnas continuas con estelas y destellos
 const matrixCanvas=$('matrix'),mctx=matrixCanvas.getContext('2d');
 const glyphs='アカサタナハマヤラワ012345789ABCDEFGHIJKLMNOPQRSTUVWXYZ{}[]<>/\\+=-*';
@@ -90,7 +90,7 @@ function reset(){snake=[{x:12,y:13},{x:11,y:13},{x:10,y:13},{x:9,y:13}];dir={x:1
 function updateScore(){$('score').textContent=score;$('best').textContent=best}
 function setOverlay(title,desc,button){$('overlayTitle').textContent=title;$('overlayText').textContent=desc;$('startBtn').textContent=button;$('overlay').classList.remove('hidden')}
 function hideOverlay(){$('overlay').classList.add('hidden')}
-function start(){if(over)reset();running=true;hideOverlay();clearInterval(timer);timer=setInterval(tick,step)}
+function start(){if(over)reset();running=true;hideOverlay();clearInterval(timer);timer=setInterval(tick,step);if($('musicToggle').checked)music.play().catch(()=>$('audioNote').textContent='Sube background-music.mp3 a la carpeta principal del repositorio.')}
 function pause(){if(!running)return;running=false;clearInterval(timer);setOverlay('Pausa','Tómate un respiro. Tu partida te está esperando.','Continuar')}
 function changeDirection(x,y){if(x===-dir.x&&y===-dir.y)return;nextDir={x,y}}
 function tick(){dir=nextDir;const head={x:(snake[0].x+dir.x+COUNT)%COUNT,y:(snake[0].y+dir.y+COUNT)%COUNT};const eating=head.x===food.x&&head.y===food.y;const body=eating?snake:snake.slice(0,-1);if(body.some(s=>s.x===head.x&&s.y===head.y)){gameOver();return}snake.unshift(head);if(eating){score+=10;if(score>best){best=score;localStorage.setItem('neonSnakeBest',best)}food=randomFood();updateScore();if($('sfxToggle').checked)beep(620,.07)}else snake.pop();draw()}
@@ -137,7 +137,7 @@ ctx.restore();
 $('startBtn').addEventListener('click',()=>{if(running===false&&!over&&$('overlayTitle').textContent==='Pausa'){running=true;hideOverlay();timer=setInterval(tick,step)}else start()});
 $('pauseBtn').addEventListener('click',pause);$('restartBtn').addEventListener('click',()=>{clearInterval(timer);reset();start()});
 $('difficulty').addEventListener('change',e=>{step=Number(e.target.value);$('speedLabel').textContent=step===145?'Tranquila':step===88?'Rápida':'Normal';if(running){clearInterval(timer);timer=setInterval(tick,step)}});
-$('musicToggle').addEventListener('change',e=>{if(e.target.checked)music.play().then(()=>$('audioNote').textContent='Audio activado').catch(()=>$('audioNote').textContent='No se encontró el archivo de música faa.mp4. Agrégalo a la raíz del proyecto.');else{music.pause();$('audioNote').textContent='Música desactivada'}});
+$('musicToggle').addEventListener('change',e=>{if(e.target.checked)music.play().then(()=>$('audioNote').textContent='Audio activado').catch(()=>$('audioNote').textContent='No se encontró background-music.mp3. Agrégalo a la carpeta principal del proyecto.');else{music.pause();$('audioNote').textContent='Música desactivada'}});
 document.addEventListener('keydown',e=>{const k=e.key.toLowerCase(),map={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};if(map[k]){e.preventDefault();changeDirection(...map[k])}if(k===' '){e.preventDefault();if(running)pause();else if(!over)start()}});
 document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{const m={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};changeDirection(...m[b.dataset.dir])}));
 let touchStart=null;canvas.addEventListener('touchstart',e=>{const t=e.changedTouches[0];touchStart={x:t.clientX,y:t.clientY}},{passive:true});canvas.addEventListener('touchend',e=>{if(!touchStart)return;const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;if(Math.max(Math.abs(dx),Math.abs(dy))>22){if(Math.abs(dx)>Math.abs(dy))changeDirection(Math.sign(dx),0);else changeDirection(0,Math.sign(dy))}touchStart=null},{passive:true});
