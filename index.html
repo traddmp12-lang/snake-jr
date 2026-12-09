@@ -12,7 +12,7 @@ button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);bo
 .app{width:min(100%,760px)}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#a4ffb3,#35c9a4);color:#062018;font-size:25px;box-shadow:0 8px 30px #48d7b044}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--green);font-weight:800}.brand h1{font-size:clamp(22px,4vw,30px);margin:2px 0 0;letter-spacing:-.04em}.status{color:var(--muted);font-size:12px}
 .panel{background:linear-gradient(160deg,#12243aee,#0b1728f5);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,3vw,22px);box-shadow:0 24px 70px #0006}
 .topbar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat{background:#091626;border:1px solid #1d344b;border-radius:14px;padding:10px 13px}.stat span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.12em}.stat strong{display:block;font-size:23px;margin-top:2px;font-variant-numeric:tabular-nums}
-.board-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid #29435a;background:#081522;aspect-ratio:1/1;max-height: min(68vh,540px);margin:auto;display:grid;place-items:center}canvas{display:block;width:100%;height:100%;touch-action:none}
+.board-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid #29435a;background:#081522;aspect-ratio:1/1;max-height:min(68vh,540px);margin:auto;display:grid;place-items:center}.board-wrap canvas{display:block;width:100%;height:100%;touch-action:none}#matrix{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.58}#game{position:relative;z-index:1;background:transparent}
 .overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:22px;background:#06101dcc;backdrop-filter:blur(5px)}.overlay.hidden{display:none}.overlay-card{max-width:330px}.overlay h2{font-size:clamp(24px,5vw,34px);margin:0 0 8px}.overlay p{color:#b4c5d6;line-height:1.55;margin:0 0 18px}.primary{background:linear-gradient(135deg,#a4ffb3,#42d9ae);border:0;color:#052018;font-weight:850;padding:13px 24px;box-shadow:0 8px 25px #48d7b033}
 .controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}.control-group{display:flex;gap:8px;flex-wrap:wrap}.select-wrap{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}select{background:#091626;color:#f4f8fc;border:1px solid var(--line);border-radius:10px;padding:10px}
 .audio{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid #1d344b}.audio label{display:flex;align-items:center;gap:7px;color:#b4c5d6;font-size:13px}.audio input{accent-color:var(--green)}
@@ -26,7 +26,7 @@ button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);bo
 <header><div class="brand"><div class="logo">蛇</div><div><div class="eyebrow">ARCADE CLASSIC</div><h1>NEON SNAKE</h1></div></div><div class="status">Un clásico, con un nuevo brillo.</div></header>
 <section class="panel">
 <div class="topbar"><div class="stat"><span>Puntuación</span><strong id="score">0</strong></div><div class="stat"><span>Récord</span><strong id="best">0</strong></div><div class="stat"><span>Velocidad</span><strong id="speedLabel">Normal</strong></div></div>
-<div class="board-wrap"><canvas id="game" width="600" height="600" aria-label="Tablero del juego Snake"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><h2 id="overlayTitle">¿Listo para jugar?</h2><p id="overlayText">Come la fruta, crece y consigue el récord. ¡Puedes atravesar los bordes!</p><button class="primary" id="startBtn">Jugar ahora</button></div></div></div>
+<div class="board-wrap"><canvas id="matrix" width="600" height="600" aria-hidden="true"></canvas><canvas id="game" width="600" height="600" aria-label="Tablero del juego Snake"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><h2 id="overlayTitle">¿Listo para jugar?</h2><p id="overlayText">Come la fruta, crece y consigue el récord. ¡Puedes atravesar los bordes!</p><button class="primary" id="startBtn">Jugar ahora</button></div></div></div>
 <div class="controls"><div class="control-group"><button id="pauseBtn">Ⅱ Pausar</button><button id="restartBtn">↻ Reiniciar</button></div><label class="select-wrap">Dificultad <select id="difficulty"><option value="145">Tranquila</option><option value="115" selected>Normal</option><option value="88">Rápida</option></select></label></div>
 <div class="audio"><label><input type="checkbox" id="musicToggle"> Música de fondo</label><label><input type="checkbox" id="sfxToggle" checked> Sonidos</label><span id="audioNote" class="status">El sonido FAAAAH se reproduce al perder.</span></div>
 <div class="mobile-pad" aria-label="Controles táctiles"><button class="up" data-dir="up" aria-label="Arriba">↑</button><button class="left" data-dir="left" aria-label="Izquierda">←</button><button class="down" data-dir="down" aria-label="Abajo">↓</button><button class="right" data-dir="right" aria-label="Derecha">→</button></div>
@@ -43,6 +43,24 @@ let snake,dir,nextDir,food,score,timer=null,running=false,over=false,step=115;
 let best=Number(localStorage.getItem('neonSnakeBest')||0);
 $('best').textContent=best;
 const music=$('music'),loseSound=$('loseSound');
+// Lluvia de código estilo Matrix detrás del tablero
+const matrixCanvas=$('matrix'),mctx=matrixCanvas.getContext('2d');
+const glyphs='アカサタナハマヤラワ012345789ABCDEFGHIJKLMNOPQRSTUVWXYZ{}[]<>/\\+=-*';
+const fontSize=16,columns=Math.ceil(SIZE/fontSize),drops=Array.from({length:columns},()=>Math.random()*-45);
+function matrixRain(){
+  mctx.fillStyle='rgba(3,10,18,.10)';mctx.fillRect(0,0,SIZE,SIZE);
+  mctx.font=fontSize+'px monospace';
+  for(let i=0;i<drops.length;i++){
+    const char=glyphs[Math.floor(Math.random()*glyphs.length)];
+    const x=i*fontSize,y=drops[i]*fontSize;
+    mctx.fillStyle=Math.random()>.985?'#e1ffe8':'#27e879';
+    mctx.fillText(char,x,y);
+    if(y>SIZE&&Math.random()>.975)drops[i]=Math.random()*-25;
+    drops[i]+=.48+Math.random()*.42;
+  }
+  requestAnimationFrame(matrixRain);
+}
+matrixRain();
 function randomFood(){let p;do{p={x:Math.floor(Math.random()*COUNT),y:Math.floor(Math.random()*COUNT)}}while(snake.some(s=>s.x===p.x&&s.y===p.y));return p}
 function reset(){snake=[{x:12,y:13},{x:11,y:13},{x:10,y:13},{x:9,y:13}];dir={x:1,y:0};nextDir={...dir};score=0;food=randomFood();over=false;updateScore();draw()}
 function updateScore(){$('score').textContent=score;$('best').textContent=best}
