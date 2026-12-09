@@ -28,13 +28,13 @@ button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);bo
 <div class="topbar"><div class="stat"><span>Puntuación</span><strong id="score">0</strong></div><div class="stat"><span>Récord</span><strong id="best">0</strong></div><div class="stat"><span>Velocidad</span><strong id="speedLabel">Normal</strong></div></div>
 <div class="board-wrap"><canvas id="game" width="600" height="600" aria-label="Tablero del juego Snake"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><h2 id="overlayTitle">¿Listo para jugar?</h2><p id="overlayText">Come la fruta, crece y consigue el récord. ¡Puedes atravesar los bordes!</p><button class="primary" id="startBtn">Jugar ahora</button></div></div></div>
 <div class="controls"><div class="control-group"><button id="pauseBtn">Ⅱ Pausar</button><button id="restartBtn">↻ Reiniciar</button></div><label class="select-wrap">Dificultad <select id="difficulty"><option value="145">Tranquila</option><option value="115" selected>Normal</option><option value="88">Rápida</option></select></label></div>
-<div class="audio"><label><input type="checkbox" id="musicToggle"> Música de fondo</label><label><input type="checkbox" id="sfxToggle" checked> Sonidos</label><span id="audioNote" class="status">Agrega faa.mp4 a la raíz del proyecto para activar el audio.</span></div>
+<div class="audio"><label><input type="checkbox" id="musicToggle"> Música de fondo</label><label><input type="checkbox" id="sfxToggle" checked> Sonidos</label><span id="audioNote" class="status">El sonido FAAAAH se reproduce al perder.</span></div>
 <div class="mobile-pad" aria-label="Controles táctiles"><button class="up" data-dir="up" aria-label="Arriba">↑</button><button class="left" data-dir="left" aria-label="Izquierda">←</button><button class="down" data-dir="down" aria-label="Abajo">↓</button><button class="right" data-dir="right" aria-label="Derecha">→</button></div>
 <p class="hint">Mover: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> o <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> · Pausar: <kbd>Espacio</kbd></p>
 </section>
 </main>
 <audio id="music" src="faa.mp4" loop preload="none"></audio>
-<audio id="loseSound" src="faa.mp4" preload="none"></audio>
+<audio id="loseSound" src="faaah.mp3" preload="auto"></audio>
 <script>
 (()=>{
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
@@ -95,7 +95,7 @@ ctx.restore();
 $('startBtn').addEventListener('click',()=>{if(running===false&&!over&&$('overlayTitle').textContent==='Pausa'){running=true;hideOverlay();timer=setInterval(tick,step)}else start()});
 $('pauseBtn').addEventListener('click',pause);$('restartBtn').addEventListener('click',()=>{clearInterval(timer);reset();start()});
 $('difficulty').addEventListener('change',e=>{step=Number(e.target.value);$('speedLabel').textContent=step===145?'Tranquila':step===88?'Rápida':'Normal';if(running){clearInterval(timer);timer=setInterval(tick,step)}});
-$('musicToggle').addEventListener('change',e=>{if(e.target.checked)music.play().then(()=>$('audioNote').textContent='Audio activado').catch(()=>$('audioNote').textContent='No se encontró faa.mp4. Agrégalo a la raíz del proyecto.');else{music.pause();$('audioNote').textContent='Música desactivada'}});
+$('musicToggle').addEventListener('change',e=>{if(e.target.checked)music.play().then(()=>$('audioNote').textContent='Audio activado').catch(()=>$('audioNote').textContent='No se encontró el archivo de música faa.mp4. Agrégalo a la raíz del proyecto.');else{music.pause();$('audioNote').textContent='Música desactivada'}});
 document.addEventListener('keydown',e=>{const k=e.key.toLowerCase(),map={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};if(map[k]){e.preventDefault();changeDirection(...map[k])}if(k===' '){e.preventDefault();if(running)pause();else if(!over)start()}});
 document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{const m={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};changeDirection(...m[b.dataset.dir])}));
 let touchStart=null;canvas.addEventListener('touchstart',e=>{const t=e.changedTouches[0];touchStart={x:t.clientX,y:t.clientY}},{passive:true});canvas.addEventListener('touchend',e=>{if(!touchStart)return;const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;if(Math.max(Math.abs(dx),Math.abs(dy))>22){if(Math.abs(dx)>Math.abs(dy))changeDirection(Math.sign(dx),0);else changeDirection(0,Math.sign(dy))}touchStart=null},{passive:true});
