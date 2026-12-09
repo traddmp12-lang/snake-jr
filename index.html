@@ -42,7 +42,8 @@ const SIZE=600,CELL=24,COUNT=SIZE/CELL;
 let snake,dir,nextDir,food,score,timer=null,running=false,over=false,step=115;
 let best=Number(localStorage.getItem('neonSnakeBest')||0);
 $('best').textContent=best;
-const music=$('music'),loseSound=$('loseSound');\nmusic.volume=0.35;
+const music=$('music'),loseSound=$('loseSound');
+music.volume=0.35;
 // Lluvia Matrix descendente: columnas continuas con estelas y destellos
 const matrixCanvas=$('matrix'),mctx=matrixCanvas.getContext('2d');
 const glyphs='アカサタナハマヤラワ012345789ABCDEFGHIJKLMNOPQRSTUVWXYZ{}[]<>/\\+=-*';
