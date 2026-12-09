@@ -43,20 +43,44 @@ let snake,dir,nextDir,food,score,timer=null,running=false,over=false,step=115;
 let best=Number(localStorage.getItem('neonSnakeBest')||0);
 $('best').textContent=best;
 const music=$('music'),loseSound=$('loseSound');
-// Lluvia de código estilo Matrix detrás del tablero
+// Lluvia Matrix descendente: columnas continuas con estelas y destellos
 const matrixCanvas=$('matrix'),mctx=matrixCanvas.getContext('2d');
 const glyphs='アカサタナハマヤラワ012345789ABCDEFGHIJKLMNOPQRSTUVWXYZ{}[]<>/\\+=-*';
-const fontSize=16,columns=Math.ceil(SIZE/fontSize),drops=Array.from({length:columns},()=>Math.random()*-45);
+const fontSize=17,columns=Math.ceil(SIZE/fontSize);
+const matrixDrops=Array.from({length:columns},()=>({
+  y:Math.random()*-COUNT*fontSize,
+  speed:1.2+Math.random()*2.2,
+  length:8+Math.floor(Math.random()*18)
+}));
 function matrixRain(){
-  mctx.fillStyle='rgba(3,10,18,.10)';mctx.fillRect(0,0,SIZE,SIZE);
-  mctx.font=fontSize+'px monospace';
-  for(let i=0;i<drops.length;i++){
-    const char=glyphs[Math.floor(Math.random()*glyphs.length)];
-    const x=i*fontSize,y=drops[i]*fontSize;
-    mctx.fillStyle=Math.random()>.985?'#e1ffe8':'#27e879';
-    mctx.fillText(char,x,y);
-    if(y>SIZE&&Math.random()>.975)drops[i]=Math.random()*-25;
-    drops[i]+=.48+Math.random()*.42;
+  mctx.fillStyle='rgba(2,9,15,.16)';
+  mctx.fillRect(0,0,SIZE,SIZE);
+  mctx.font='bold '+fontSize+'px monospace';
+  mctx.textBaseline='top';
+  for(let i=0;i<matrixDrops.length;i++){
+    const drop=matrixDrops[i],x=i*fontSize;
+    for(let j=0;j<drop.length;j++){
+      const y=drop.y-j*fontSize;
+      if(y<0||y>SIZE)continue;
+      const char=glyphs[Math.floor(Math.random()*glyphs.length)];
+      if(j===0){
+        mctx.fillStyle='#d7ffe2';
+        mctx.shadowColor='#65ff9a';
+        mctx.shadowBlur=13;
+      }else{
+        const alpha=Math.max(.08,.85-j/drop.length);
+        mctx.fillStyle='rgba(32,255,112,'+alpha+')';
+        mctx.shadowBlur=0;
+      }
+      mctx.fillText(char,x,y);
+    }
+    mctx.shadowBlur=0;
+    drop.y+=drop.speed;
+    if(drop.y-drop.length*fontSize>SIZE){
+      drop.y=-Math.random()*SIZE*.7;
+      drop.speed=1.2+Math.random()*2.2;
+      drop.length=8+Math.floor(Math.random()*18);
+    }
   }
   requestAnimationFrame(matrixRain);
 }
