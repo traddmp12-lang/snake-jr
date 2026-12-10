@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07111f">
-<title>Snake Jr. — Neon Snake</title>
+<title>Diego Shelby — Snake</title>
 <style>
 :root{color-scheme:dark;--bg:#07111f;--panel:#101e30;--line:#243950;--muted:#91a6bc;--green:#8df5a6;--mint:#48d7b0;--gold:#ffd36a}
 *{box-sizing:border-box}html{min-height:100%;overscroll-behavior:none}body{margin:0;min-height:100vh;min-height:100dvh;overscroll-behavior:none;background:radial-gradient(ellipse at 50% 0%,#17314a 0%,var(--bg) 55%);color:#f4f8fc;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
@@ -23,10 +23,10 @@ button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);bo
 </head>
 <body>
 <main class="app">
-<header><div class="brand"><div class="logo">蛇</div><div><div class="eyebrow">ARCADE CLASSIC</div><h1>NEON SNAKE</h1></div></div><div class="status">Un clásico, con un nuevo brillo.</div></header>
+<header><div class="brand"><div class="logo">蛇</div><div><div class="eyebrow">ARCADE CLASSIC</div><h1>DIEGO SHELBY</h1></div></div><div class="status">Un clásico, con un nuevo brillo.</div></header>
 <section class="panel">
 <div class="topbar"><div class="stat"><span>Puntuación</span><strong id="score">0</strong></div><div class="stat"><span>Récord</span><strong id="best">0</strong></div><div class="stat"><span>Velocidad</span><strong id="speedLabel">Normal</strong></div></div>
-<div class="board-wrap"><canvas id="matrix" width="600" height="600" aria-hidden="true"></canvas><canvas id="game" width="600" height="600" aria-label="Tablero del juego Snake"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><h2 id="overlayTitle">¿Listo para jugar?</h2><p id="overlayText">Come la fruta, crece y consigue el récord. ¡Puedes atravesar los bordes!</p><button class="primary" id="startBtn">Jugar ahora</button></div></div></div>
+<div class="board-wrap"><canvas id="matrix" width="600" height="600" aria-hidden="true"></canvas><canvas id="game" width="600" height="600" aria-label="Tablero del juego Snake"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><h2 id="overlayTitle">¿Listo para jugar?</h2><p id="overlayText">Consigue dinero, haz crecer a la serpiente y rompe el récord. ¡Puedes atravesar los bordes!</p><button class="primary" id="startBtn">Jugar ahora</button></div></div></div>
 <div class="controls"><div class="control-group"><button id="pauseBtn">Ⅱ Pausar</button><button id="restartBtn">↻ Reiniciar</button></div><label class="select-wrap">Dificultad <select id="difficulty"><option value="145">Tranquila</option><option value="115" selected>Normal</option><option value="88">Rápida</option></select></label></div>
 <div class="audio"><label><input type="checkbox" id="musicToggle"> Música de fondo</label><label><input type="checkbox" id="sfxToggle" checked> Sonidos</label><span id="audioNote" class="status">El sonido FAAAAH se reproduce al perder.</span></div>
 <div class="mobile-pad" aria-label="Controles táctiles"><button class="up" data-dir="up" aria-label="Arriba">↑</button><button class="left" data-dir="left" aria-label="Izquierda">←</button><button class="down" data-dir="down" aria-label="Abajo">↓</button><button class="right" data-dir="right" aria-label="Derecha">→</button></div>
@@ -103,37 +103,78 @@ ctx.clearRect(0,0,SIZE,SIZE);
 const bg=ctx.createLinearGradient(0,0,SIZE,SIZE);bg.addColorStop(0,'#0b1c2a');bg.addColorStop(1,'#06111d');ctx.fillStyle=bg;ctx.fillRect(0,0,SIZE,SIZE);
 ctx.strokeStyle='rgba(130,180,205,.07)';ctx.lineWidth=1;
 for(let i=0;i<=COUNT;i++){ctx.beginPath();ctx.moveTo(i*CELL,0);ctx.lineTo(i*CELL,SIZE);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*CELL);ctx.lineTo(SIZE,i*CELL);ctx.stroke()}
-// Fruta: manzana con volumen, brillo, tallo y hoja
+// Dinero: fajo de billetes con volumen, bandas y símbolo monetario
 const fx=food.x*CELL+CELL/2,fy=food.y*CELL+CELL/2;
-ctx.save();ctx.shadowColor='#ff5c55';ctx.shadowBlur=17;
-const apple=ctx.createRadialGradient(fx-4,fy-5,1,fx,fy,11);apple.addColorStop(0,'#ffe0a0');apple.addColorStop(.28,'#ff795e');apple.addColorStop(1,'#bd263f');
-ctx.fillStyle=apple;ctx.beginPath();ctx.moveTo(fx,fy-7);ctx.bezierCurveTo(fx-13,fy-15,fx-14,fy+5,fx-5,fy+9);ctx.quadraticCurveTo(fx,fy+12,fx,fy+8);ctx.quadraticCurveTo(fx+7,fy+13,fx+12,fy+3);ctx.bezierCurveTo(fx+17,fy-8,fx+6,fy-14,fx,fy-7);ctx.fill();ctx.shadowBlur=0;
-ctx.strokeStyle='#70462c';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(fx,fy-7);ctx.quadraticCurveTo(fx+1,fy-12,fx+4,fy-13);ctx.stroke();
-ctx.fillStyle='#69df83';ctx.beginPath();ctx.ellipse(fx+7,fy-11,5,2.5,-.45,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.ellipse(fx-5,fy-4,2,3,-.5,0,Math.PI*2);ctx.fill();ctx.restore();
-// Cuerpo con volumen, escamas sutiles y cabeza definida
-snake.forEach((s,i)=>{
-const x=s.x*CELL+2,y=s.y*CELL+2,w=CELL-4,h=CELL-4;
 ctx.save();
-ctx.shadowColor=i===0?'#70ffd0':'#1acb91';ctx.shadowBlur=i===0?15:5;
-const g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,i===0?'#c5ffe0':'#8af0bd');g.addColorStop(.42,i===0?'#43dca9':'#35c995');g.addColorStop(1,i===0?'#087e70':'#08765f');
-ctx.fillStyle=g;rounded(x,y,w,h,i===0?9:8);ctx.shadowBlur=0;
-// reflejo dorsal
-ctx.strokeStyle='rgba(235,255,245,.35)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x+5,y+4);ctx.quadraticCurveTo(x+w/2,y+1,x+w-5,y+5);ctx.stroke();
-// pequeñas marcas de escamas en los segmentos
-if(i>0){ctx.fillStyle='rgba(3,75,59,.2)';ctx.beginPath();ctx.arc(x+7,y+9,1.1,0,Math.PI*2);ctx.arc(x+14,y+14,1.1,0,Math.PI*2);ctx.fill()}
-if(i===0){
-// ojos orientados según el movimiento
-let eyes;
-if(dir.x===1)eyes=[[x+16,y+6],[x+16,y+15]];
-else if(dir.x===-1)eyes=[[x+6,y+6],[x+6,y+15]];
-else if(dir.y===-1)eyes=[[x+6,y+6],[x+15,y+6]];
-else eyes=[[x+6,y+15],[x+15,y+15]];
-for(const [ex,ey] of eyes){ctx.fillStyle='#f5fff8';ctx.beginPath();ctx.arc(ex,ey,3.1,0,Math.PI*2);ctx.fill();ctx.fillStyle='#102b28';ctx.beginPath();ctx.arc(ex+dir.x*.8,ey+dir.y*.8,1.55,0,Math.PI*2);ctx.fill()}
-ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.ellipse(x+9,y+4,4,1.4,0,0,Math.PI*2);ctx.fill();
+ctx.translate(fx,fy);
+ctx.shadowColor='rgba(255,202,65,.85)';ctx.shadowBlur=16;
+// sombra y billetes apilados
+ctx.fillStyle='#8b5b19';ctx.beginPath();ctx.roundRect(-10,-5,21,13,3);ctx.fill();
+ctx.fillStyle='#d6a83d';ctx.beginPath();ctx.roundRect(-10,-8,21,13,3);ctx.fill();
+const bill=ctx.createLinearGradient(-10,-10,10,10);bill.addColorStop(0,'#d9f2a0');bill.addColorStop(.5,'#75bd69');bill.addColorStop(1,'#287d4c');
+ctx.fillStyle=bill;ctx.beginPath();ctx.roundRect(-11,-10,22,14,3);ctx.fill();
+ctx.shadowBlur=0;
+ctx.strokeStyle='rgba(244,255,205,.85)';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(-8,-8,16,10,2);ctx.stroke();
+ctx.fillStyle='#f5f2b0';ctx.font='bold 12px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('$',0,-2);
+ctx.fillStyle='rgba(255,255,255,.65)';ctx.beginPath();cconst points=snake.map(s=>({x:s.x*CELL+CELL/2,y:s.y*CELL+CELL/2}));
+ctx.save();
+ctx.lineCap='round';ctx.lineJoin='round';
+// Une los segmentos contiguos para dar una silueta más orgánica; respeta los bordes.
+for(let i=points.length-1;i>0;i--){
+  const a=points[i],b=points[i-1];
+  const dx=Math.abs(a.x-b.x),dy=Math.abs(a.y-b.y);
+  if((dx===CELL&&dy===0)||(dy===CELL&&dx===0)){
+    const grad=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+    grad.addColorStop(0,'#07533f');grad.addColorStop(.45,'#36a96d');grad.addColorStop(1,'#a5e58a');
+    ctx.strokeStyle=grad;ctx.lineWidth=20;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+  }
 }
-ctx.restore();
+snake.forEach((s,i)=>{
+  const x=s.x*CELL+CELL/2,y=s.y*CELL+CELL/2;
+  const r=i===0?10.8:10.2;
+  ctx.save();
+  const g=ctx.createRadialGradient(x-4,y-5,1,x+1,y+2,r+3);
+  g.addColorStop(0,i===0?'#d9f5a5':'#b5e99a');
+  g.addColorStop(.35,i===0?'#73c978':'#55ad6b');
+  g.addColorStop(.78,'#207c55');g.addColorStop(1,'#073e35');
+  ctx.fillStyle=g;ctx.shadowColor='#55d98a';ctx.shadowBlur=i===0?12:4;
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+  // Escamas pequeñas en patrón alternado
+  if(i>0){
+    ctx.strokeStyle='rgba(5,58,42,.34)';ctx.lineWidth=.8;
+    for(let row=-1;row<=1;row++){
+      for(let col=-1;col<=1;col++){
+        const sx=x+col*5+(row%2?2:0),sy=y+row*5;
+        ctx.beginPath();ctx.arc(sx,sy,2.1,.15,Math.PI-.15);ctx.stroke();
+      }
+    }
+  }
+  // Brillo húmedo a lo largo del lomo
+  ctx.strokeStyle='rgba(245,255,220,.42)';ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.arc(x-1,y-1,r-3,3.7,5.35);ctx.stroke();
+  if(i===0){
+    // Cabeza ovalada, hocico y ojos orientados hacia delante
+    ctx.fillStyle='#4da95e';
+    ctx.beginPath();
+    if(dir.x!==0){ctx.ellipse(x+dir.x*2,y,11.5,9.2,0,0,Math.PI*2)}
+    else{ctx.ellipse(x,y+dir.y*2,9.2,11.5,0,0,Math.PI*2)}
+    ctx.fill();
+    const eyes=dir.x===1?[[x+5,y-5],[x+5,y+5]]:
+      dir.x===-1?[[x-5,y-5],[x-5,y+5]]:
+      dir.y===-1?[[x-5,y-5],[x+5,y-5]]:[[x-5,y+5],[x+5,y+5]];
+    for(const [ex,ey] of eyes){
+      ctx.fillStyle='#f7f4d7';ctx.beginPath();ctx.arc(ex,ey,3.1,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#18271b';ctx.beginPath();ctx.ellipse(ex+dir.x*.7,ey+dir.y*.7,1.15,2,0,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(ex-.8,ey-.9,.8,0,Math.PI*2);ctx.fill();
+    }
+    // Fosas nasales
+    ctx.fillStyle='#194b35';
+    ctx.beginPath();ctx.arc(x+dir.x*9-dir.y*2,y+dir.y*9+dir.x*2,0.9,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(x+dir.x*9+dir.y*2,y+dir.y*9-dir.x*2,0.9,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
 });
+ctx.restore();
 }
 $('startBtn').addEventListener('click',()=>{if(running===false&&!over&&$('overlayTitle').textContent==='Pausa'){running=true;hideOverlay();timer=setInterval(tick,step)}else start()});
 $('pauseBtn').addEventListener('click',pause);$('restartBtn').addEventListener('click',()=>{clearInterval(timer);reset();start()});
