@@ -103,20 +103,35 @@ ctx.clearRect(0,0,SIZE,SIZE);
 const bg=ctx.createLinearGradient(0,0,SIZE,SIZE);bg.addColorStop(0,'#0b1c2a');bg.addColorStop(1,'#06111d');ctx.fillStyle=bg;ctx.fillRect(0,0,SIZE,SIZE);
 ctx.strokeStyle='rgba(130,180,205,.07)';ctx.lineWidth=1;
 for(let i=0;i<=COUNT;i++){ctx.beginPath();ctx.moveTo(i*CELL,0);ctx.lineTo(i*CELL,SIZE);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*CELL);ctx.lineTo(SIZE,i*CELL);ctx.stroke()}
-// Dinero: fajo de billetes con volumen, bandas y símbolo monetario
+// Billetes de 100 dólares: fajo verde con detalles inspirados en moneda estadounidense
 const fx=food.x*CELL+CELL/2,fy=food.y*CELL+CELL/2;
 ctx.save();
 ctx.translate(fx,fy);
-ctx.shadowColor='rgba(255,202,65,.85)';ctx.shadowBlur=16;
-// sombra y billetes apilados
-ctx.fillStyle='#8b5b19';ctx.beginPath();ctx.roundRect(-10,-5,21,13,3);ctx.fill();
-ctx.fillStyle='#d6a83d';ctx.beginPath();ctx.roundRect(-10,-8,21,13,3);ctx.fill();
-const bill=ctx.createLinearGradient(-10,-10,10,10);bill.addColorStop(0,'#d9f2a0');bill.addColorStop(.5,'#75bd69');bill.addColorStop(1,'#287d4c');
-ctx.fillStyle=bill;ctx.beginPath();ctx.roundRect(-11,-10,22,14,3);ctx.fill();
+ctx.rotate(-.12);
+ctx.shadowColor='rgba(255,205,75,.75)';ctx.shadowBlur=13;
+// Billetes inferiores apilados
+for(let i=0;i<3;i++){
+  ctx.fillStyle=['#9a7836','#c4a04b','#d7c16c'][i];
+  ctx.beginPath();ctx.roundRect(-11+i*1.2,-5+i*1.2,22,12,2);ctx.fill();
+}
+// Billete superior
+const bill=ctx.createLinearGradient(-11,-10,11,10);
+bill.addColorStop(0,'#d8e8ad');bill.addColorStop(.45,'#9fca83');bill.addColorStop(1,'#5f9e68');
+ctx.fillStyle=bill;ctx.beginPath();ctx.roundRect(-12,-10,24,16,2);ctx.fill();
 ctx.shadowBlur=0;
-ctx.strokeStyle='rgba(244,255,205,.85)';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(-8,-8,16,10,2);ctx.stroke();
-ctx.fillStyle='#f5f2b0';ctx.font='bold 12px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('$',0,-2);
-ctx.fillStyle='rgba(255,255,255,.65)';ctx.beginPath();cconst points=snake.map(s=>({x:s.x*CELL+CELL/2,y:s.y*CELL+CELL/2}));
+// Borde doble y filigrana
+ctx.strokeStyle='#315f42';ctx.lineWidth=.8;ctx.beginPath();ctx.roundRect(-10,-8,20,12,1.5);ctx.stroke();
+ctx.strokeStyle='rgba(247,255,211,.9)';ctx.lineWidth=.55;ctx.beginPath();ctx.roundRect(-8,-6,16,8,1);ctx.stroke();
+// Medallón y denominación
+ctx.fillStyle='#e2edb1';ctx.beginPath();ctx.ellipse(0,-2,3.5,5,0,0,Math.PI*2);ctx.fill();
+ctx.fillStyle='#315c3c';ctx.font='bold 6px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('100',0,-2);
+ctx.font='bold 5px Georgia';ctx.fillText('$',-8,-5);ctx.fillText('$',8,3);
+// Banda del fajo y reflejo
+ctx.strokeStyle='#d7b45a';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(-1,-10);ctx.lineTo(-1,6);ctx.stroke();
+ctx.strokeStyle='rgba(255,255,220,.8)';ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(-2.2,-9);ctx.lineTo(-2.2,5);ctx.stroke();
+ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.ellipse(-7,-7,3,1.1,-.4,0,Math.PI*2);ctx.fill();
+ctx.restore();
+const points=snake.map(s=>({x:s.x*CELL+CELL/2,y:s.y*CELL+CELL/2}));
 ctx.save();
 ctx.lineCap='round';ctx.lineJoin='round';
 // Une los segmentos contiguos para dar una silueta más orgánica; respeta los bordes.
