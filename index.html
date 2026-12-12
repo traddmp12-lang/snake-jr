@@ -13,11 +13,11 @@ button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);bo
 .panel{background:linear-gradient(160deg,#12243aee,#0b1728f5);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,3vw,22px);box-shadow:0 24px 70px #0006}
 .topbar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat{background:#091626;border:1px solid #1d344b;border-radius:14px;padding:10px 13px}.stat span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.12em}.stat strong{display:block;font-size:23px;margin-top:2px;font-variant-numeric:tabular-nums}
 .board-wrap{position:relative;width:min(100%,min(68vh,540px));aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1px solid #29435a;background:#030a0f;margin:0 auto;display:block;touch-action:none;overscroll-behavior:contain}.board-wrap canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}#matrix{z-index:0;pointer-events:none;opacity:.72}#game{z-index:1;background:transparent}#matrix{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.58}#game{position:relative;z-index:1;background:transparent}
-.overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:22px;background:#06101dcc;backdrop-filter:blur(5px)}.overlay.hidden{display:none}.overlay-card{max-width:330px}.overlay h2{font-size:clamp(24px,5vw,34px);margin:0 0 8px}.overlay p{color:#b4c5d6;line-height:1.55;margin:0 0 18px}.primary{background:linear-gradient(135deg,#a4ffb3,#42d9ae);border:0;color:#052018;font-weight:850;padding:13px 24px;box-shadow:0 8px 25px #48d7b033}
+.overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:22px;background:#06101dcc;backdrop-filter:blur(5px)}.overlay.hidden{display:none}.overlay-card{max-width:330px}.player-label{display:block;text-align:left;color:#b4c5d6;font-size:12px;margin:0 0 6px}.player-input{width:100%;padding:12px 13px;margin:0 0 12px;border:1px solid #34506a;border-radius:10px;background:#091626;color:#f4f8fc;font:inherit;outline:none}.player-input:focus{border-color:var(--green)}.overlay h2{font-size:clamp(24px,5vw,34px);margin:0 0 8px}.overlay p{color:#b4c5d6;line-height:1.55;margin:0 0 18px}.primary{background:linear-gradient(135deg,#a4ffb3,#42d9ae);border:0;color:#052018;font-weight:850;padding:13px 24px;box-shadow:0 8px 25px #48d7b033}
 .controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}.control-group{display:flex;gap:8px;flex-wrap:wrap}.select-wrap{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}select{background:#091626;color:#f4f8fc;border:1px solid var(--line);border-radius:10px;padding:10px}
 .audio{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid #1d344b}.audio label{display:flex;align-items:center;gap:7px;color:#b4c5d6;font-size:13px}.audio input{accent-color:var(--green)}
 .joystick-wrap{display:none;position:absolute;right:7px;bottom:7px;z-index:4;justify-content:center;align-items:center;margin:0;touch-action:none;user-select:none;-webkit-user-select:none}.joystick{width:78px;height:78px;border-radius:50%;position:relative;border:1px solid rgba(141,245,166,.24);background:rgba(12,28,34,.09);box-shadow:0 2px 8px rgba(0,0,0,.10);backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px);touch-action:none}.joystick:before,.joystick:after{content:"";position:absolute;background:rgba(141,245,166,.12)}.joystick:before{width:1px;height:78%;left:50%;top:11%}.joystick:after{height:1px;width:78%;top:50%;left:11%}.joystick-knob{position:absolute;width:30px;height:30px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(182,255,208,.38);background:rgba(66,185,129,.20);box-shadow:0 1px 5px rgba(0,0,0,.12);pointer-events:none}.joystick-label{position:absolute;inset:0;display:grid;place-items:center;color:rgba(215,255,229,.48);font-size:7px;font-weight:700;letter-spacing:.08em;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.35)}
-.hint{text-align:center;color:#71889f;font-size:12px;margin:15px 0 0}.hint kbd{background:#172a40;border:1px solid #34506a;border-radius:5px;padding:2px 6px;color:#dce8f3}
+.leaderboard-panel{margin-top:14px}.leaderboard-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.leaderboard-heading h2{font-size:20px;margin:3px 0 0}.ranking-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}.ranking-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;background:#091626;border:1px solid #1d344b;color:#dce8f3}.ranking-list li .rank-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ranking-list li .rank-score{font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}.ranking-list li.me{border-color:#5b9c78;background:#102b29}.ranking-empty{color:var(--muted);padding:12px 0}.hint{text-align:center;color:#71889f;font-size:12px;margin:15px 0 0}.hint kbd{background:#172a40;border:1px solid #34506a;border-radius:5px;padding:2px 6px;color:#dce8f3}
 @media(max-width:560px){body{padding: max(10px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom))}.app{width:100%;max-width:480px}.panel{padding:12px;border-radius:18px}.topbar{gap:6px}.stat{padding:8px 9px}.stat span{font-size:9px;letter-spacing:.08em}.stat strong{font-size:20px}.board-wrap{width:min(100%,68vh)}.joystick-wrap{display:flex}.status{display:none}.controls{align-items:stretch;margin-top:12px}.control-group{width:100%}.control-group button{flex:1;min-height:44px}.select-wrap{flex:1;justify-content:space-between;min-height:42px}.audio{justify-content:center}.hint{font-size:10px;margin-top:10px}}@media(orientation:landscape) and (max-height:520px){body{padding:8px}.app{max-width:900px}.panel{display:grid;grid-template-columns:minmax(260px,1fr) minmax(180px,.7fr);gap:10px;align-items:center}.topbar{grid-column:1/-1;margin:0}.board-wrap{grid-row:2/6;width:min(58vh,420px);justify-self:center}.controls,.audio,.joystick-wrap,.hint{grid-column:2}.mobile-pad{display:grid}.audio{margin-top:0}}
 </style>
 </head>
@@ -26,10 +26,11 @@ button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);bo
 <header><div class="brand"><div class="logo">蛇</div><div><div class="eyebrow">ARCADE CLASSIC</div><h1>DIEGO SHELBY</h1></div></div><div class="status">Un clásico, con un nuevo brillo.</div></header>
 <section class="panel">
 <div class="topbar"><div class="stat"><span>Puntuación</span><strong id="score">0</strong></div><div class="stat"><span>Récord</span><strong id="best">0</strong></div><div class="stat"><span>Velocidad</span><strong id="speedLabel">Normal</strong></div></div>
-<div class="board-wrap"><canvas id="matrix" width="600" height="600" aria-hidden="true"></canvas><canvas id="game" width="600" height="600" aria-label="Tablero del juego Snake"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><h2 id="overlayTitle">¿Listo para jugar?</h2><p id="overlayText">Consigue dinero, haz crecer a la serpiente y rompe el récord. ¡Puedes atravesar los bordes!</p><button class="primary" id="startBtn">Jugar ahora</button></div></div><div class="joystick-wrap"><div class="joystick" id="joystick" role="application" aria-label="Joystick táctil: arrastra el círculo para dirigir la serpiente"><div class="joystick-knob" id="joystickKnob"></div><span class="joystick-label">MOVER</span></div></div></div>
+<div class="board-wrap"><canvas id="matrix" width="600" height="600" aria-hidden="true"></canvas><canvas id="game" width="600" height="600" aria-label="Tablero del juego Snake"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><h2 id="overlayTitle">¿Listo para jugar?</h2><p id="overlayText">Consigue dinero, haz crecer a la serpiente y rompe el récord. ¡Puedes atravesar los bordes!</p><label class="player-label" for="playerName">Tu nombre para el ranking</label><input id="playerName" maxlength="20" autocomplete="nickname" placeholder="Escribe tu nombre" class="player-input"><button class="primary" id="startBtn">Jugar ahora</button></div></div><div class="joystick-wrap"><div class="joystick" id="joystick" role="application" aria-label="Joystick táctil: arrastra el círculo para dirigir la serpiente"><div class="joystick-knob" id="joystickKnob"></div><span class="joystick-label">MOVER</span></div></div></div>
 <div class="controls"><div class="control-group"><button id="pauseBtn">Ⅱ Pausar</button><button id="restartBtn">↻ Reiniciar</button></div><label class="select-wrap">Dificultad <select id="difficulty"><option value="145">Tranquila</option><option value="115" selected>Normal</option><option value="88">Rápida</option></select></label></div>
 <div class="audio"><label><input type="checkbox" id="musicToggle"> Música de fondo</label><label><input type="checkbox" id="sfxToggle" checked> Sonidos</label><span id="audioNote" class="status">El sonido FAAAAH se reproduce al perder.</span></div>
 <p class="hint">Mover: joystick en celular · <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> o <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> en computadora · Pausar: <kbd>Espacio</kbd></p>
+<section class="panel leaderboard-panel" aria-live="polite"><div class="leaderboard-heading"><div><div class="eyebrow">CLASIFICACIÓN GLOBAL</div><h2>🏆 Top 10 jugadores</h2></div><button id="refreshRanking" type="button">↻ Actualizar</button></div><p id="rankingStatus" class="status">Cargando puntuaciones…</p><ol id="rankingList" class="ranking-list"><li>Conectando con el ranking…</li></ol></section>
 </section>
 </main>
 <audio id="music" src="background-music.mp3" loop preload="metadata"></audio>
@@ -42,6 +43,46 @@ let snake,dir,nextDir,food,score,timer=null,running=false,over=false,step=115;
 let best=Number(localStorage.getItem('neonSnakeBest')||0);
 $('best').textContent=best;
 const music=$('music'),loseSound=$('loseSound');
+const SUPABASE_URL='https://nlbjepvqovrzxjuufevj.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_Xdt5Fx6q7DzUFG9paMUzRA_gCyxmqzN';
+const REST_HEADERS={apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY};
+let scoreSubmitted=false;
+function playerName(){return $('playerName').value.trim().slice(0,20)}
+function savedPlayerName(){return localStorage.getItem('diegoShelbyPlayerName')||''}
+async function loadRanking(){
+  const status=$('rankingStatus'),list=$('rankingList');
+  status.textContent='Actualizando ranking…';
+  try{
+    const response=await fetch(SUPABASE_URL+'/rest/v1/leaderboard?select=player_name,score&order=score.desc,created_at.asc&limit=10',{headers:REST_HEADERS});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const rows=await response.json();
+    list.replaceChildren();
+    if(!rows.length){list.innerHTML='<li class="ranking-empty">Todavía no hay puntuaciones. ¡Sé el primero!</li>'}
+    rows.forEach((row,index)=>{
+      const li=document.createElement('li');
+      if(row.player_name===savedPlayerName())li.className='me';
+      const name=document.createElement('span');name.className='rank-name';name.textContent=(index+1)+'. '+row.player_name;
+      const points=document.createElement('span');points.className='rank-score';points.textContent=row.score+' pts';
+      li.append(name,points);list.append(li);
+    });
+    status.textContent='Ranking mundial · Top '+rows.length;
+  }catch(error){status.textContent='No se pudo cargar el ranking. Revisa la conexión.';console.error('Ranking:',error)}
+}
+async function submitScore(){
+  const name=playerName()||savedPlayerName();
+  if(!name||score<=0||scoreSubmitted)return;
+  scoreSubmitted=true;
+  localStorage.setItem('diegoShelbyPlayerName',name);
+  try{
+    const response=await fetch(SUPABASE_URL+'/rest/v1/leaderboard',{method:'POST',headers:{...REST_HEADERS,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({player_name:name,score})});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    $('rankingStatus').textContent='¡Puntuación guardada!';
+    await loadRanking();
+  }catch(error){scoreSubmitted=false;$('rankingStatus').textContent='No se pudo guardar la puntuación.';console.error('Guardar puntuación:',error)}
+}
+$('playerName').value=savedPlayerName();
+$('refreshRanking').addEventListener('click',loadRanking);
+loadRanking();
 music.volume=0.35;
 // Lluvia Matrix descendente: columnas continuas con estelas y destellos
 const matrixCanvas=$('matrix'),mctx=matrixCanvas.getContext('2d');
@@ -86,15 +127,15 @@ function matrixRain(){
 }
 matrixRain();
 function randomFood(){let p;do{p={x:Math.floor(Math.random()*COUNT),y:Math.floor(Math.random()*COUNT)}}while(snake.some(s=>s.x===p.x&&s.y===p.y));return p}
-function reset(){snake=[{x:12,y:13},{x:11,y:13},{x:10,y:13},{x:9,y:13}];dir={x:1,y:0};nextDir={...dir};score=0;food=randomFood();over=false;updateScore();draw()}
+function reset(){snake=[{x:12,y:13},{x:11,y:13},{x:10,y:13},{x:9,y:13}];dir={x:1,y:0};nextDir={...dir};score=0;food=randomFood();over=false;scoreSubmitted=false;updateScore();draw()}
 function updateScore(){$('score').textContent=score;$('best').textContent=best}
 function setOverlay(title,desc,button){$('overlayTitle').textContent=title;$('overlayText').textContent=desc;$('startBtn').textContent=button;$('overlay').classList.remove('hidden')}
 function hideOverlay(){$('overlay').classList.add('hidden')}
-function start(){if(over)reset();running=true;hideOverlay();clearInterval(timer);timer=setInterval(tick,step);if($('musicToggle').checked)music.play().catch(()=>$('audioNote').textContent='Sube background-music.mp3 a la carpeta principal del repositorio.')}
+function start(){const name=playerName();if(!name){$('overlayText').textContent='Escribe tu nombre para aparecer en el ranking.';$('playerName').focus();return}localStorage.setItem('diegoShelbyPlayerName',name);if(over)reset();running=true;hideOverlay();clearInterval(timer);timer=setInterval(tick,step);if($('musicToggle').checked)music.play().catch(()=>$('audioNote').textContent='Sube background-music.mp3 a la carpeta principal del repositorio.')}
 function pause(){if(!running)return;running=false;clearInterval(timer);setOverlay('Pausa','Tómate un respiro. Tu partida te está esperando.','Continuar')}
 function changeDirection(x,y){if(x===-dir.x&&y===-dir.y)return;nextDir={x,y}}
 function tick(){dir=nextDir;const head={x:(snake[0].x+dir.x+COUNT)%COUNT,y:(snake[0].y+dir.y+COUNT)%COUNT};const eating=head.x===food.x&&head.y===food.y;const body=eating?snake:snake.slice(0,-1);if(body.some(s=>s.x===head.x&&s.y===head.y)){gameOver();return}snake.unshift(head);if(eating){score+=10;if(score>best){best=score;localStorage.setItem('neonSnakeBest',best)}food=randomFood();updateScore();if($('sfxToggle').checked)beep(620,.07)}else snake.pop();draw()}
-function gameOver(){running=false;over=true;clearInterval(timer);if($('sfxToggle').checked){loseSound.currentTime=0;loseSound.play().catch(()=>{})}setOverlay('¡Fin del juego!','Puntuación: '+score+' · Récord: '+best,'Volver a jugar')}
+function gameOver(){running=false;over=true;clearInterval(timer);if($('sfxToggle').checked){loseSound.currentTime=0;loseSound.play().catch(()=>{})}setOverlay('¡Fin del juego!','Puntuación: '+score+' · Récord: '+best,'Volver a jugar');submitScore();loadRanking()}
 function beep(freq,duration){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=new AC(),o=ac.createOscillator(),g=ac.createGain();o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.07,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+duration);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+duration);o.onended=()=>ac.close()}catch(e){}}
 function rounded(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 function draw(){
