@@ -78,7 +78,7 @@ $('coins').textContent=coins.toLocaleString('es-MX');
 const music=$('music'),loseSound=$('loseSound');
 const SUPABASE_URL='https://nlbjepvqovrzxjuufevj.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_Xdt5Fx6q7DzUFG9paMUzRA_gCyxmqzN';
-const REST_HEADERS={apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY};
+const REST_HEADERS={apikey:SUPABASE_ANON_KEY};
 let scoreSubmitted=false;
 function playerName(){return $('playerName').value.trim().slice(0,20)}
 function savedPlayerName(){return localStorage.getItem('diegoShelbyPlayerName')||''}
