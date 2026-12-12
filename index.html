@@ -88,9 +88,20 @@ async function loadPersonalBest(){
  if(!name){$('personalBest').textContent='— pts';return}
  try{
   const params=new URLSearchParams({select:'score',player_name:'eq.'+name,order:'score.desc',limit:'1'});
-  const response=await fetch(SUPABASE_URL+'/rest/v1/leaderboard?'+params.toString(),{headers:REST_HEADERS});
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const rows=await response.json();
+  let response;
+  try{
+   response=await fetch(SUPABASE_URL+'/rest/v1/leaderboard?'+params.toString(),{method:'GET',headers:{...REST_HEADERS,'Accept':'application/json'},cache:'no-store'});
+  }catch(networkError){
+   throw new Error('No se pudo contactar con Supabase (red/CORS): '+(networkError.message||'error de red'));
+  }
+  const responseText=await response.text();
+  if(!response.ok){
+   let detail=responseText;
+   try{const parsed=JSON.parse(responseText);detail=parsed.message||parsed.error_description||parsed.error||responseText}catch(e){}
+   throw new Error('Supabase HTTP '+response.status+': '+String(detail).slice(0,180));
+  }
+  let rows;
+  try{rows=JSON.parse(responseText)}catch(e){throw new Error('Supabase respondió con datos no válidos: '+responseText.slice(0,120))}
   $('personalBest').textContent=rows.length?Number(rows[0].score).toLocaleString('es-MX')+' pts':'Aún sin marca';
  }catch(error){$('personalBest').textContent='No disponible';console.error('Mejor marca:',error)}
 }
@@ -117,7 +128,7 @@ async function loadRanking(period=rankingPeriod){
   });
   status.textContent=(period==='week'?'Últimos 7 días':'Ranking mundial · Todo el tiempo')+' · Top '+rows.length;
   await loadPersonalBest();
- }catch(error){status.textContent='No se pudo cargar el ranking. Revisa la conexión.';console.error('Ranking:',error)}
+ }catch(error){status.textContent='Error del ranking: '+(error.message||String(error));console.error('Ranking:',error)}
 }
 async function submitScore(){
   const name=playerName()||savedPlayerName();
