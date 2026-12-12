@@ -15,7 +15,7 @@ button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);bo
 .board-wrap{position:relative;width:min(100%,min(68vh,540px));aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1px solid #29435a;background:#030a0f;margin:0 auto;display:block;touch-action:none;overscroll-behavior:contain}.board-wrap canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}#matrix{z-index:0;pointer-events:none;opacity:.72}#game{z-index:1;background:transparent}#matrix{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.58}#game{position:relative;z-index:1;background:transparent}
 .overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:22px;background:#06101dcc;backdrop-filter:blur(5px)}.overlay.hidden{display:none}.overlay-card{max-width:330px}.player-label{display:block;text-align:left;color:#b4c5d6;font-size:12px;margin:0 0 6px}.player-input{width:100%;padding:12px 13px;margin:0 0 12px;border:1px solid #34506a;border-radius:10px;background:#091626;color:#f4f8fc;font:inherit;outline:none}.player-input:focus{border-color:var(--green)}.overlay h2{font-size:clamp(24px,5vw,34px);margin:0 0 8px}.overlay p{color:#b4c5d6;line-height:1.55;margin:0 0 18px}.primary{background:linear-gradient(135deg,#a4ffb3,#42d9ae);border:0;color:#052018;font-weight:850;padding:13px 24px;box-shadow:0 8px 25px #48d7b033}
 .controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}.control-group{display:flex;gap:8px;flex-wrap:wrap}.select-wrap{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}select{background:#091626;color:#f4f8fc;border:1px solid var(--line);border-radius:10px;padding:10px}
-.audio{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid #1d344b}.audio label{display:flex;align-items:center;gap:7px;color:#b4c5d6;font-size:13px}.audio input{accent-color:var(--green)}
+.skin-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px solid #1d344b}.skin-controls select{min-width:150px}.audio{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid #1d344b}.audio label{display:flex;align-items:center;gap:7px;color:#b4c5d6;font-size:13px}.audio input{accent-color:var(--green)}
 .joystick-wrap{display:none;position:absolute;right:4px;bottom:4px;width:62px;height:62px;z-index:4;justify-content:center;align-items:center;margin:0;touch-action:none;user-select:none;-webkit-user-select:none;opacity:0;pointer-events:none}.joystick{width:62px;height:62px;border-radius:50%;position:relative;border:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;touch-action:none}.joystick:before,.joystick:after,.joystick-knob,.joystick-label{display:none}
 .leaderboard-panel{margin-top:14px}.leaderboard-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.leaderboard-heading h2{font-size:20px;margin:3px 0 0}.ranking-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}.ranking-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;background:#091626;border:1px solid #1d344b;color:#dce8f3}.ranking-list li .rank-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ranking-list li .rank-score{font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}.ranking-list li.me{border-color:#5b9c78;background:#102b29}.ranking-empty{color:var(--muted);padding:12px 0}.hint{text-align:center;color:#71889f;font-size:12px;margin:15px 0 0}.hint kbd{background:#172a40;border:1px solid #34506a;border-radius:5px;padding:2px 6px;color:#dce8f3}
 @media(max-width:560px){body{padding: max(10px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom))}.app{width:100%;max-width:480px}.panel{padding:12px;border-radius:18px}.topbar{gap:6px}.stat{padding:8px 9px}.stat span{font-size:9px;letter-spacing:.08em}.stat strong{font-size:20px}.board-wrap{width:min(100%,68vh)}.joystick-wrap{display:flex}.status{display:none}.controls{align-items:stretch;margin-top:12px}.control-group{width:100%}.control-group button{flex:1;min-height:44px}.select-wrap{flex:1;justify-content:space-between;min-height:42px}.audio{justify-content:center}.hint{font-size:10px;margin-top:10px}}@media(orientation:landscape) and (max-height:520px){body{padding:8px}.app{max-width:900px}.panel{display:grid;grid-template-columns:minmax(260px,1fr) minmax(180px,.7fr);gap:10px;align-items:center}.topbar{grid-column:1/-1;margin:0}.board-wrap{grid-row:2/6;width:min(58vh,420px);justify-self:center}.controls,.audio,.joystick-wrap,.hint{grid-column:2}.mobile-pad{display:grid}.audio{margin-top:0}}
@@ -28,6 +28,7 @@ button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);bo
 <div class="topbar"><div class="stat"><span>Puntuación</span><strong id="score">0</strong></div><div class="stat"><span>Récord</span><strong id="best">0</strong></div><div class="stat"><span>Velocidad</span><strong id="speedLabel">Normal</strong></div></div>
 <div class="board-wrap"><canvas id="matrix" width="600" height="600" aria-hidden="true"></canvas><canvas id="game" width="600" height="600" aria-label="Tablero del juego Snake"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><h2 id="overlayTitle">¿Listo para jugar?</h2><p id="overlayText">Consigue dinero, haz crecer a la serpiente y rompe el récord. ¡Puedes atravesar los bordes!</p><label class="player-label" for="playerName">Tu nombre para el ranking</label><input id="playerName" maxlength="20" autocomplete="nickname" placeholder="Escribe tu nombre" class="player-input"><button class="primary" id="startBtn">Jugar ahora</button></div></div><div class="joystick-wrap"><div class="joystick" id="joystick" role="application" aria-label="Joystick táctil: arrastra el círculo para dirigir la serpiente"><div class="joystick-knob" id="joystickKnob"></div><span class="joystick-label">MOVER</span></div></div></div>
 <div class="controls"><div class="control-group"><button id="pauseBtn">Ⅱ Pausar</button><button id="restartBtn">↻ Reiniciar</button></div><label class="select-wrap">Dificultad <select id="difficulty"><option value="145">Tranquila</option><option value="115" selected>Normal</option><option value="88">Rápida</option></select></label></div>
+<div class="skin-controls"><label class="select-wrap">Aspecto de serpiente <select id="skinSelect"><option value="emerald">Esmeralda</option><option value="gold">Dorada</option><option value="ruby">Rubí</option><option value="ice">Hielo</option><option value="shadow">Sombra</option></select></label><span class="status" id="skinStatus">Elige tu estilo favorito</span></div>
 <div class="audio"><label><input type="checkbox" id="musicToggle"> Música de fondo</label><label><input type="checkbox" id="sfxToggle" checked> Sonidos</label><span id="audioNote" class="status">El sonido FAAAAH se reproduce al perder.</span></div>
 <p class="hint">Mover: joystick en celular · <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> o <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> en computadora · Pausar: <kbd>Espacio</kbd></p>
 <section class="panel leaderboard-panel" aria-live="polite"><div class="leaderboard-heading"><div><div class="eyebrow">CLASIFICACIÓN GLOBAL</div><h2>🏆 Top 10 jugadores</h2></div><button id="refreshRanking" type="button">↻ Actualizar</button></div><p id="rankingStatus" class="status">Cargando puntuaciones…</p><ol id="rankingList" class="ranking-list"><li>Conectando con el ranking…</li></ol></section>
@@ -40,6 +41,15 @@ button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);bo
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
 const SIZE=600,CELL=24,COUNT=SIZE/CELL;
 let snake,dir,nextDir,food,score,timer=null,running=false,over=false,step=115;
+const skins={
+ emerald:{name:'Esmeralda',light:'#d9f5a5',mid:'#73c978',body:'#55ad6b',dark:'#073e35',lineA:'#07533f',lineB:'#36a96d',lineC:'#a5e58a',shadow:'#55d98a',head:'#4da95e',scale:'rgba(5,58,42,.34)',shine:'rgba(245,255,220,.42)'},
+ gold:{name:'Dorada',light:'#fff0a6',mid:'#f5c64d',body:'#d99a25',dark:'#70420b',lineA:'#80500d',lineB:'#e4a92f',lineC:'#fff0a6',shadow:'#ffc94d',head:'#e5ad32',scale:'rgba(91,55,5,.38)',shine:'rgba(255,250,205,.62)'},
+ ruby:{name:'Rubí',light:'#ffc0c8',mid:'#f05a70',body:'#c92e50',dark:'#4c1028',lineA:'#5c1028',lineB:'#c52e50',lineC:'#ff9aa8',shadow:'#ff496d',head:'#d83c5b',scale:'rgba(70,8,25,.38)',shine:'rgba(255,225,230,.55)'},
+ ice:{name:'Hielo',light:'#e1fbff',mid:'#7ddcf2',body:'#3baacb',dark:'#123f67',lineA:'#174d70',lineB:'#48b8d7',lineC:'#d5faff',shadow:'#70e6ff',head:'#63c8e3',scale:'rgba(12,57,85,.35)',shine:'rgba(240,255,255,.65)'},
+ shadow:{name:'Sombra',light:'#d7d9e8',mid:'#858ba7',body:'#555d79',dark:'#171c30',lineA:'#1c2035',lineB:'#555d79',lineC:'#aeb4cc',shadow:'#9299c4',head:'#737b9d',scale:'rgba(10,12,25,.5)',shine:'rgba(255,255,255,.4)'}
+};
+let currentSkin=localStorage.getItem('diegoShelbySkin')||'emerald';
+$('skinSelect').value=skins[currentSkin]?currentSkin:'emerald';
 let best=Number(localStorage.getItem('neonSnakeBest')||0);
 $('best').textContent=best;
 const music=$('music'),loseSound=$('loseSound');
@@ -139,6 +149,7 @@ function gameOver(){running=false;over=true;clearInterval(timer);if($('sfxToggle
 function beep(freq,duration){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=new AC(),o=ac.createOscillator(),g=ac.createGain();o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.07,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+duration);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+duration);o.onended=()=>ac.close()}catch(e){}}
 function rounded(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 function draw(){
+const skin=skins[currentSkin]||skins.emerald;
 ctx.clearRect(0,0,SIZE,SIZE);
 const bg=ctx.createLinearGradient(0,0,SIZE,SIZE);bg.addColorStop(0,'#0b1c2a');bg.addColorStop(1,'#06111d');ctx.fillStyle=bg;ctx.fillRect(0,0,SIZE,SIZE);
 ctx.strokeStyle='rgba(130,180,205,.07)';ctx.lineWidth=1;
@@ -180,7 +191,7 @@ for(let i=points.length-1;i>0;i--){
   const dx=Math.abs(a.x-b.x),dy=Math.abs(a.y-b.y);
   if((dx===CELL&&dy===0)||(dy===CELL&&dx===0)){
     const grad=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
-    grad.addColorStop(0,'#07533f');grad.addColorStop(.45,'#36a96d');grad.addColorStop(1,'#a5e58a');
+    grad.addColorStop(0,skin.lineA);grad.addColorStop(.45,skin.lineB);grad.addColorStop(1,skin.lineC);
     ctx.strokeStyle=grad;ctx.lineWidth=20;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
   }
 }
@@ -189,14 +200,14 @@ snake.forEach((s,i)=>{
   const r=i===0?10.8:10.2;
   ctx.save();
   const g=ctx.createRadialGradient(x-4,y-5,1,x+1,y+2,r+3);
-  g.addColorStop(0,i===0?'#d9f5a5':'#b5e99a');
-  g.addColorStop(.35,i===0?'#73c978':'#55ad6b');
-  g.addColorStop(.78,'#207c55');g.addColorStop(1,'#073e35');
-  ctx.fillStyle=g;ctx.shadowColor='#55d98a';ctx.shadowBlur=i===0?12:4;
+  g.addColorStop(0,skin.light);
+  g.addColorStop(.35,i===0?skin.mid:skin.body);
+  g.addColorStop(.78,skin.lineB);g.addColorStop(1,skin.dark);
+  ctx.fillStyle=g;ctx.shadowColor=skin.shadow;ctx.shadowBlur=i===0?12:4;
   ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
   // Escamas pequeñas en patrón alternado
   if(i>0){
-    ctx.strokeStyle='rgba(5,58,42,.34)';ctx.lineWidth=.8;
+    ctx.strokeStyle=skin.scale;ctx.lineWidth=.8;
     for(let row=-1;row<=1;row++){
       for(let col=-1;col<=1;col++){
         const sx=x+col*5+(row%2?2:0),sy=y+row*5;
@@ -205,11 +216,11 @@ snake.forEach((s,i)=>{
     }
   }
   // Brillo húmedo a lo largo del lomo
-  ctx.strokeStyle='rgba(245,255,220,.42)';ctx.lineWidth=1.4;
+  ctx.strokeStyle=skin.shine;ctx.lineWidth=1.4;
   ctx.beginPath();ctx.arc(x-1,y-1,r-3,3.7,5.35);ctx.stroke();
   if(i===0){
     // Cabeza ovalada, hocico y ojos orientados hacia delante
-    ctx.fillStyle='#4da95e';
+    ctx.fillStyle=skin.head;
     ctx.beginPath();
     if(dir.x!==0){ctx.ellipse(x+dir.x*2,y,11.5,9.2,0,0,Math.PI*2)}
     else{ctx.ellipse(x,y+dir.y*2,9.2,11.5,0,0,Math.PI*2)}
@@ -231,6 +242,8 @@ snake.forEach((s,i)=>{
 });
 ctx.restore();
 }
+$('skinSelect').addEventListener('change',e=>{currentSkin=skins[e.target.value]?e.target.value:'emerald';localStorage.setItem('diegoShelbySkin',currentSkin);$('skinStatus').textContent='Estilo: '+skins[currentSkin].name;draw()});
+$('skinStatus').textContent='Estilo: '+(skins[currentSkin]||skins.emerald).name;
 $('startBtn').addEventListener('click',()=>{if(running===false&&!over&&$('overlayTitle').textContent==='Pausa'){running=true;hideOverlay();timer=setInterval(tick,step)}else start()});
 $('pauseBtn').addEventListener('click',pause);$('restartBtn').addEventListener('click',()=>{clearInterval(timer);reset();start()});
 $('difficulty').addEventListener('change',e=>{step=Number(e.target.value);$('speedLabel').textContent=step===145?'Tranquila':step===88?'Rápida':'Normal';if(running){clearInterval(timer);timer=setInterval(tick,step)}});
