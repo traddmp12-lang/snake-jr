@@ -235,7 +235,7 @@ $('startBtn').addEventListener('click',()=>{if(running===false&&!over&&$('overla
 $('pauseBtn').addEventListener('click',pause);$('restartBtn').addEventListener('click',()=>{clearInterval(timer);reset();start()});
 $('difficulty').addEventListener('change',e=>{step=Number(e.target.value);$('speedLabel').textContent=step===145?'Tranquila':step===88?'Rápida':'Normal';if(running){clearInterval(timer);timer=setInterval(tick,step)}});
 $('musicToggle').addEventListener('change',e=>{if(e.target.checked)music.play().then(()=>$('audioNote').textContent='Audio activado').catch(()=>$('audioNote').textContent='No se encontró background-music.mp3. Agrégalo a la carpeta principal del proyecto.');else{music.pause();$('audioNote').textContent='Música desactivada'}});
-document.addEventListener('keydown',e=>{const k=e.key.toLowerCase(),map={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};if(map[k]){e.preventDefault();changeDirection(...map[k])}if(k===' '){e.preventDefault();if(running)pause();else if(!over)start()}});
+document.addEventListener('keydown',e=>{const target=e.target;const editing=target&&(target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(target.tagName));if(editing)return;const k=e.key.toLowerCase(),map={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};if(map[k]){e.preventDefault();changeDirection(...map[k])}if(k===' '){e.preventDefault();if(running)pause();else if(!over)start()}});
 // Joystick circular para móviles: arrastra la palanca hacia la dirección deseada.
 const joystick=$('joystick'),knob=$('joystickKnob');
 let joystickPointer=null;
