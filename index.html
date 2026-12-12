@@ -17,7 +17,7 @@ button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);bo
 .controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}.control-group{display:flex;gap:8px;flex-wrap:wrap}.select-wrap{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}select{background:#091626;color:#f4f8fc;border:1px solid var(--line);border-radius:10px;padding:10px}
 .skin-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px solid #1d344b}.skin-controls select{min-width:150px}.audio{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid #1d344b}.audio label{display:flex;align-items:center;gap:7px;color:#b4c5d6;font-size:13px}.audio input{accent-color:var(--green)}
 .joystick-wrap{display:none;position:absolute;right:4px;bottom:4px;width:62px;height:62px;z-index:4;justify-content:center;align-items:center;margin:0;touch-action:none;user-select:none;-webkit-user-select:none;opacity:0;pointer-events:none}.joystick{width:62px;height:62px;border-radius:50%;position:relative;border:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;touch-action:none}.joystick:before,.joystick:after,.joystick-knob,.joystick-label{display:none}
-.leaderboard-panel{margin-top:14px}.leaderboard-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.leaderboard-heading h2{font-size:20px;margin:3px 0 0}.ranking-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}.ranking-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;background:#091626;border:1px solid #1d344b;color:#dce8f3}.ranking-list li .rank-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ranking-list li .rank-score{font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}.ranking-list li.me{border-color:#5b9c78;background:#102b29}.ranking-empty{color:var(--muted);padding:12px 0}.hint{text-align:center;color:#71889f;font-size:12px;margin:15px 0 0}.hint kbd{background:#172a40;border:1px solid #34506a;border-radius:5px;padding:2px 6px;color:#dce8f3}
+.progress-panel{margin-top:14px}.progress-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.progress-heading h2{font-size:19px;margin:3px 0 0}.challenge-list{display:grid;gap:8px}.challenge{background:#091626;border:1px solid #1d344b;border-radius:12px;padding:10px 12px}.challenge-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.challenge-name{font-weight:750;font-size:13px}.challenge-reward{color:var(--gold);font-weight:800;font-size:12px;white-space:nowrap}.challenge-desc{color:var(--muted);font-size:11px;margin-top:4px}.progress-track{height:6px;background:#1c3045;border-radius:99px;overflow:hidden;margin-top:9px}.progress-fill{height:100%;background:linear-gradient(90deg,#48d7b0,#a4ffb3);border-radius:99px;transition:width .25s}.challenge.done{border-color:#477c61;background:#102820}.challenge.done .challenge-name{color:#a4ffb3}.achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.achievement{display:flex;align-items:center;gap:9px;background:#091626;border:1px solid #1d344b;border-radius:12px;padding:10px;opacity:.55;filter:grayscale(1)}.achievement.unlocked{opacity:1;filter:none;border-color:#806c3c;background:#211f19}.achievement-icon{font-size:23px}.achievement strong{display:block;font-size:12px}.achievement small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.progress-note{color:var(--muted);font-size:11px;margin:8px 0 0}.leaderboard-panel{margin-top:14px}.leaderboard-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.leaderboard-heading h2{font-size:20px;margin:3px 0 0}.ranking-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}.ranking-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;background:#091626;border:1px solid #1d344b;color:#dce8f3}.ranking-list li .rank-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ranking-list li .rank-score{font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}.ranking-list li.me{border-color:#5b9c78;background:#102b29}.ranking-empty{color:var(--muted);padding:12px 0}.hint{text-align:center;color:#71889f;font-size:12px;margin:15px 0 0}.hint kbd{background:#172a40;border:1px solid #34506a;border-radius:5px;padding:2px 6px;color:#dce8f3}
 @media(max-width:560px){body{padding: max(10px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom))}.app{width:100%;max-width:480px}.panel{padding:12px;border-radius:18px}.topbar{gap:6px}.stat{padding:8px 9px}.stat span{font-size:9px;letter-spacing:.08em}.stat strong{font-size:20px}.board-wrap{width:min(100%,68vh)}.joystick-wrap{display:flex}.status{display:none}.controls{align-items:stretch;margin-top:12px}.control-group{width:100%}.control-group button{flex:1;min-height:44px}.select-wrap{flex:1;justify-content:space-between;min-height:42px}.audio{justify-content:center}.hint{font-size:10px;margin-top:10px}}@media(orientation:landscape) and (max-height:520px){body{padding:8px}.app{max-width:900px}.panel{display:grid;grid-template-columns:minmax(260px,1fr) minmax(180px,.7fr);gap:10px;align-items:center}.topbar{grid-column:1/-1;margin:0}.board-wrap{grid-row:2/6;width:min(58vh,420px);justify-self:center}.controls,.audio,.joystick-wrap,.hint{grid-column:2}.mobile-pad{display:grid}.audio{margin-top:0}}
 </style>
 </head>
@@ -31,6 +31,8 @@ button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);bo
 <div class="skin-controls"><label class="select-wrap">Aspecto de serpiente <select id="skinSelect"><option value="emerald">Esmeralda</option><option value="gold">Dorada</option><option value="ruby">Rubí</option><option value="ice">Hielo</option><option value="shadow">Sombra</option></select></label><span class="status" id="skinStatus">Elige tu estilo favorito</span></div>
 <div class="audio"><label><input type="checkbox" id="musicToggle"> Música de fondo</label><label><input type="checkbox" id="sfxToggle" checked> Sonidos</label><span id="audioNote" class="status">El sonido FAAAAH se reproduce al perder.</span></div>
 <p class="hint">Mover: joystick en celular · <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> o <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> en computadora · Pausar: <kbd>Espacio</kbd></p>
+<section class="panel progress-panel"><div class="progress-heading"><div><div class="eyebrow">OBJETIVOS ACTIVOS</div><h2>🎯 Misiones</h2></div><span class="status" id="missionSummary">0/3 completadas</span></div><div id="missionList" class="challenge-list"></div></section>
+<section class="panel progress-panel"><div class="progress-heading"><div><div class="eyebrow">COLECCIÓN PERSONAL</div><h2>🏅 Logros</h2></div><span class="status" id="achievementSummary">0/5 desbloqueados</span></div><div id="achievementList" class="achievement-grid"></div><p class="progress-note">Los logros y las recompensas se guardan en este dispositivo.</p></section>
 <section class="panel leaderboard-panel" aria-live="polite"><div class="leaderboard-heading"><div><div class="eyebrow">CLASIFICACIÓN GLOBAL</div><h2>🏆 Top 10 jugadores</h2></div><button id="refreshRanking" type="button">↻ Actualizar</button></div><p id="rankingStatus" class="status">Cargando puntuaciones…</p><ol id="rankingList" class="ranking-list"><li>Conectando con el ranking…</li></ol></section>
 </section>
 </main>
@@ -52,6 +54,25 @@ let currentSkin=localStorage.getItem('diegoShelbySkin')||'emerald';
 $('skinSelect').value=skins[currentSkin]?currentSkin:'emerald';
 let best=Number(localStorage.getItem('neonSnakeBest')||0);
 let coins=Math.max(0,Number(localStorage.getItem('diegoShelbyCoins')||0));
+const progressKey='diegoShelbyProgress';
+let progress;
+try{progress=JSON.parse(localStorage.getItem(progressKey)||'{}')}catch(e){progress={}}
+progress={games:Math.max(0,Number(progress.games)||0),bills:Math.max(0,Number(progress.bills)||0),missions:Array.isArray(progress.missions)?progress.missions:[],achievements:Array.isArray(progress.achievements)?progress.achievements:[]};
+let runBills=0,countedThisRun=false;
+const missions=[
+{id:'mission_bills',name:'Cazador de billetes',desc:'Recoge 5 fajos en una sola partida.',goal:5,reward:25,metric:'runBills'},
+{id:'mission_score',name:'A toda máquina',desc:'Consigue 100 puntos en una partida.',goal:100,reward:50,metric:'score'},
+{id:'mission_games',name:'La práctica hace al maestro',desc:'Juega 5 partidas.',goal:5,reward:40,metric:'games'}
+];
+const achievements=[
+{id:'first_bill',icon:'💵',name:'Primer billete',desc:'Recoge tu primer fajo.',reward:10,check:()=>progress.bills>=1},
+{id:'collector',icon:'💰',name:'Pequeña fortuna',desc:'Recoge 25 fajos en total.',reward:30,check:()=>progress.bills>=25},
+{id:'veteran',icon:'🎮',name:'Veterano',desc:'Juega 10 partidas.',reward:50,check:()=>progress.games>=10},
+{id:'high_score',icon:'🔥',name:'Imparable',desc:'Alcanza 200 puntos en una partida.',reward:75,check:()=>score>=200},
+{id:'legend',icon:'👑',name:'Leyenda Shelby',desc:'Recoge 100 fajos en total.',reward:100,check:()=>progress.bills>=100}
+];
+function saveProgress(){localStorage.setItem(progressKey,JSON.stringify(progress))}
+
 $('best').textContent=best;
 $('coins').textContent=coins.toLocaleString('es-MX');
 const music=$('music'),loseSound=$('loseSound');
@@ -139,16 +160,62 @@ function matrixRain(){
 }
 matrixRain();
 function randomFood(){let p;do{p={x:Math.floor(Math.random()*COUNT),y:Math.floor(Math.random()*COUNT)}}while(snake.some(s=>s.x===p.x&&s.y===p.y));return p}
-function reset(){snake=[{x:12,y:13},{x:11,y:13},{x:10,y:13},{x:9,y:13}];dir={x:1,y:0};nextDir={...dir};score=0;food=randomFood();over=false;scoreSubmitted=false;updateScore();draw()}
+function reset(){snake=[{x:12,y:13},{x:11,y:13},{x:10,y:13},{x:9,y:13}];dir={x:1,y:0};nextDir={...dir};score=0;runBills=0;countedThisRun=false;food=randomFood();over=false;scoreSubmitted=false;updateScore();renderProgress();draw()}
 function updateScore(){$('score').textContent=score;$('best').textContent=best;$('coins').textContent=coins.toLocaleString('es-MX')}
 function addCoins(amount){coins+=amount;localStorage.setItem('diegoShelbyCoins',String(coins));updateScore()}
+function challengeValue(m){return m.metric==='runBills'?runBills:m.metric==='score'?score:progress.games}
+function renderProgress(){
+ const missionList=$('missionList'),achievementList=$('achievementList');
+ if(!missionList||!achievementList)return;
+ missionList.replaceChildren();
+ missions.forEach(m=>{
+  const done=progress.missions.includes(m.id),value=Math.min(challengeValue(m),m.goal);
+  const card=document.createElement('div');card.className='challenge'+(done?' done':'');
+  const top=document.createElement('div');top.className='challenge-top';
+  const name=document.createElement('span');name.className='challenge-name';name.textContent=(done?'✓ ':'')+m.name;
+  const reward=document.createElement('span');reward.className='challenge-reward';reward.textContent=done?'COMPLETADA':'+'+m.reward+' 🪙';
+  top.append(name,reward);
+  const desc=document.createElement('div');desc.className='challenge-desc';desc.textContent=m.desc+' ('+value+'/'+m.goal+')';
+  const track=document.createElement('div');track.className='progress-track';
+  const fill=document.createElement('div');fill.className='progress-fill';fill.style.width=(value/m.goal*100)+'%';track.append(fill);
+  card.append(top,desc,track);missionList.append(card);
+ });
+ $('missionSummary').textContent=progress.missions.filter(id=>missions.some(m=>m.id===id)).length+'/'+missions.length+' completadas';
+ achievementList.replaceChildren();
+ achievements.forEach(a=>{
+  const unlocked=progress.achievements.includes(a.id),card=document.createElement('div');card.className='achievement'+(unlocked?' unlocked':'');
+  const icon=document.createElement('span');icon.className='achievement-icon';icon.textContent=unlocked?a.icon:'🔒';
+  const info=document.createElement('div'),name=document.createElement('strong'),desc=document.createElement('small');
+  name.textContent=a.name;desc.textContent=unlocked?'Desbloqueado · +'+a.reward+' monedas':a.desc;
+  info.append(name,desc);card.append(icon,info);achievementList.append(card);
+ });
+ $('achievementSummary').textContent=progress.achievements.filter(id=>achievements.some(a=>a.id===id)).length+'/'+achievements.length+' desbloqueados';
+}
+function checkProgress(){
+ let changed=false;
+ missions.forEach(m=>{
+  if(!progress.missions.includes(m.id)&&challengeValue(m)>=m.goal){
+   progress.missions.push(m.id);addCoins(m.reward);changed=true;
+   $('rankingStatus').textContent='¡Misión completada: '+m.name+'! +'+m.reward+' monedas';
+  }
+ });
+ achievements.forEach(a=>{
+  if(!progress.achievements.includes(a.id)&&a.check()){
+   progress.achievements.push(a.id);addCoins(a.reward);changed=true;
+   $('rankingStatus').textContent='¡Logro desbloqueado: '+a.name+'! +'+a.reward+' monedas';
+  }
+ });
+ if(changed)saveProgress();
+ renderProgress();
+}
+renderProgress();
 function setOverlay(title,desc,button){$('overlayTitle').textContent=title;$('overlayText').textContent=desc;$('startBtn').textContent=button;$('overlay').classList.remove('hidden')}
 function hideOverlay(){$('overlay').classList.add('hidden')}
-function start(){const name=playerName();if(!name){$('overlayText').textContent='Escribe tu nombre para aparecer en el ranking.';$('playerName').focus();return}localStorage.setItem('diegoShelbyPlayerName',name);if(over)reset();running=true;hideOverlay();clearInterval(timer);timer=setInterval(tick,step);if($('musicToggle').checked)music.play().catch(()=>$('audioNote').textContent='Sube background-music.mp3 a la carpeta principal del repositorio.')}
+function start(){const name=playerName();if(!name){$('overlayText').textContent='Escribe tu nombre para aparecer en el ranking.';$('playerName').focus();return}localStorage.setItem('diegoShelbyPlayerName',name);if(over)reset();if(!countedThisRun){countedThisRun=true;progress.games++;saveProgress();checkProgress()}running=true;hideOverlay();clearInterval(timer);timer=setInterval(tick,step);if($('musicToggle').checked)music.play().catch(()=>$('audioNote').textContent='Sube background-music.mp3 a la carpeta principal del repositorio.')}
 function pause(){if(!running)return;running=false;clearInterval(timer);setOverlay('Pausa','Tómate un respiro. Tu partida te está esperando.','Continuar')}
 function changeDirection(x,y){if(x===-dir.x&&y===-dir.y)return;nextDir={x,y}}
-function tick(){dir=nextDir;const head={x:(snake[0].x+dir.x+COUNT)%COUNT,y:(snake[0].y+dir.y+COUNT)%COUNT};const eating=head.x===food.x&&head.y===food.y;const body=eating?snake:snake.slice(0,-1);if(body.some(s=>s.x===head.x&&s.y===head.y)){gameOver();return}snake.unshift(head);if(eating){score+=10;addCoins(5);if(score>best){best=score;localStorage.setItem('neonSnakeBest',best)}food=randomFood();updateScore();if($('sfxToggle').checked)beep(620,.07)}else snake.pop();draw()}
-function gameOver(){running=false;over=true;clearInterval(timer);if($('sfxToggle').checked){loseSound.currentTime=0;loseSound.play().catch(()=>{})}setOverlay('¡Fin del juego!','Puntuación: '+score+' · Récord: '+best,'Volver a jugar');submitScore();loadRanking()}
+function tick(){dir=nextDir;const head={x:(snake[0].x+dir.x+COUNT)%COUNT,y:(snake[0].y+dir.y+COUNT)%COUNT};const eating=head.x===food.x&&head.y===food.y;const body=eating?snake:snake.slice(0,-1);if(body.some(s=>s.x===head.x&&s.y===head.y)){gameOver();return}snake.unshift(head);if(eating){score+=10;runBills++;progress.bills++;saveProgress();addCoins(5);if(score>best){best=score;localStorage.setItem('neonSnakeBest',best)}food=randomFood();updateScore();checkProgress();if($('sfxToggle').checked)beep(620,.07)}else snake.pop();draw()}
+function gameOver(){running=false;over=true;clearInterval(timer);checkProgress();if($('sfxToggle').checked){loseSound.currentTime=0;loseSound.play().catch(()=>{})}setOverlay('¡Fin del juego!','Puntuación: '+score+' · Récord: '+best,'Volver a jugar');submitScore();loadRanking()}
 function beep(freq,duration){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=new AC(),o=ac.createOscillator(),g=ac.createGain();o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.07,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+duration);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+duration);o.onended=()=>ac.close()}catch(e){}}
 function rounded(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 function draw(){
