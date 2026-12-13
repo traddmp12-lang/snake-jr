@@ -28,7 +28,7 @@ button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);bo
 <div class="topbar"><div class="stat"><span>Puntuación</span><strong id="score">0</strong></div><div class="stat"><span>Récord</span><strong id="best">0</strong></div><div class="stat"><span>Monedas 🪙</span><strong id="coins">0</strong></div><div class="stat"><span>Velocidad</span><strong id="speedLabel">Normal</strong></div></div>
 <div class="board-wrap"><canvas id="matrix" width="600" height="600" aria-hidden="true"></canvas><canvas id="game" width="600" height="600" aria-label="Tablero del juego Snake"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><h2 id="overlayTitle">¿Listo para jugar?</h2><p id="overlayText">Consigue dinero, haz crecer a la serpiente y rompe el récord. ¡Puedes atravesar los bordes!</p><label class="player-label" for="playerName">Tu nombre para el ranking</label><input id="playerName" maxlength="20" autocomplete="nickname" placeholder="Escribe tu nombre" class="player-input"><button class="primary" id="startBtn">Jugar ahora</button></div></div><div class="joystick-wrap"><div class="joystick" id="joystick" role="application" aria-label="Joystick táctil: arrastra el círculo para dirigir la serpiente"><div class="joystick-knob" id="joystickKnob"></div><span class="joystick-label">MOVER</span></div></div></div>
 <div class="controls"><div class="control-group"><button id="pauseBtn">Ⅱ Pausar</button><button id="restartBtn">↻ Reiniciar</button></div><label class="select-wrap">Dificultad <select id="difficulty"><option value="145">Tranquila</option><option value="115" selected>Normal</option><option value="88">Rápida</option></select></label></div>
-<div class="skin-controls"><label class="select-wrap">Aspecto de serpiente <select id="skinSelect"><option value="emerald">Esmeralda</option><option value="gold">Dorada</option><option value="ruby">Rubí</option><option value="ice">Hielo</option><option value="shadow">Sombra</option></select></label><span class="status" id="skinStatus">Elige tu estilo favorito</span></div>
+<div class="skin-controls"><label class="select-wrap">Aspecto de serpiente <select id="skinSelect"><option value="emerald">Esmeralda · Gratis</option><option value="gold">Dorada · 100 🪙</option><option value="ruby">Rubí · 150 🪙</option><option value="ice">Hielo · 200 🪙</option><option value="shadow">Sombra · 300 🪙</option></select></label><span class="status" id="skinStatus">Elige tu estilo favorito</span></div>
 <div class="audio"><label><input type="checkbox" id="musicToggle"> Música de fondo</label><label><input type="checkbox" id="sfxToggle" checked> Sonidos</label><span id="audioNote" class="status">El sonido FAAAAH se reproduce al perder.</span></div>
 <p class="hint">Mover: joystick en celular · <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> o <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> en computadora · Pausar: <kbd>Espacio</kbd></p>
 <section class="panel progress-panel"><div class="progress-heading"><div><div class="eyebrow">OBJETIVOS ACTIVOS</div><h2>🎯 Misiones</h2></div><span class="status" id="missionSummary">0/3 completadas</span></div><div id="missionList" class="challenge-list"></div></section>
@@ -50,8 +50,23 @@ const skins={
  ice:{name:'Hielo',light:'#e1fbff',mid:'#7ddcf2',body:'#3baacb',dark:'#123f67',lineA:'#174d70',lineB:'#48b8d7',lineC:'#d5faff',shadow:'#70e6ff',head:'#63c8e3',scale:'rgba(12,57,85,.35)',shine:'rgba(240,255,255,.65)'},
  shadow:{name:'Sombra',light:'#d7d9e8',mid:'#858ba7',body:'#555d79',dark:'#171c30',lineA:'#1c2035',lineB:'#555d79',lineC:'#aeb4cc',shadow:'#9299c4',head:'#737b9d',scale:'rgba(10,12,25,.5)',shine:'rgba(255,255,255,.4)'}
 };
+const skinPrices={emerald:0,gold:100,ruby:150,ice:200,shadow:300};
+let unlockedSkins;
+try{unlockedSkins=JSON.parse(localStorage.getItem('diegoShelbyUnlockedSkins')||'["emerald"]')}catch(e){unlockedSkins=['emerald']}
+if(!Array.isArray(unlockedSkins))unlockedSkins=['emerald'];
+if(!unlockedSkins.includes('emerald'))unlockedSkins.push('emerald');
 let currentSkin=localStorage.getItem('diegoShelbySkin')||'emerald';
+if(!unlockedSkins.includes(currentSkin))currentSkin='emerald';
 $('skinSelect').value=skins[currentSkin]?currentSkin:'emerald';
+function saveUnlockedSkins(){localStorage.setItem('diegoShelbyUnlockedSkins',JSON.stringify(unlockedSkins))}
+function updateSkinOptions(){
+ const select=$('skinSelect');
+ [...select.options].forEach(option=>{
+  const id=option.value,price=skinPrices[id]||0;
+  const name=skins[id]?.name||id;
+  option.textContent=unlockedSkins.includes(id)?name+(price===0?' · Gratis':' · Desbloqueada'):name+' · '+price+' 🪙';
+ });
+}
 let best=Number(localStorage.getItem('neonSnakeBest')||0);
 let coins=Math.max(0,Number(localStorage.getItem('diegoShelbyCoins')||0));
 const progressKey='diegoShelbyProgress';
@@ -343,8 +358,18 @@ snake.forEach((s,i)=>{
 });
 ctx.restore();
 }
-$('skinSelect').addEventListener('change',e=>{currentSkin=skins[e.target.value]?e.target.value:'emerald';localStorage.setItem('diegoShelbySkin',currentSkin);$('skinStatus').textContent='Estilo: '+skins[currentSkin].name;draw()});
-$('skinStatus').textContent='Estilo: '+(skins[currentSkin]||skins.emerald).name;
+$('skinSelect').addEventListener('change',e=>{
+ const chosen=skins[e.target.value]?e.target.value:'emerald';
+ if(!unlockedSkins.includes(chosen)){
+  const price=skinPrices[chosen]||0;
+  if(coins<price){$('skinStatus').textContent='Te faltan '+(price-coins)+' 🪙 para desbloquearla.';$('skinSelect').value=currentSkin;return}
+  if(!window.confirm('Desbloquear la skin '+skins[chosen].name+' por '+price+' monedas?')){$('skinSelect').value=currentSkin;return}
+  coins-=price;localStorage.setItem('diegoShelbyCoins',String(coins));unlockedSkins.push(chosen);saveUnlockedSkins();updateScore();
+ }
+ currentSkin=chosen;localStorage.setItem('diegoShelbySkin',currentSkin);$('skinStatus').textContent='Skin equipada: '+skins[currentSkin].name;$('skinSelect').value=currentSkin;updateSkinOptions();draw();
+});
+updateSkinOptions();
+$('skinStatus').textContent='Equipada: '+(skins[currentSkin]||skins.emerald).name+' · Desbloquea más con monedas';
 $('startBtn').addEventListener('click',()=>{if(running===false&&!over&&$('overlayTitle').textContent==='Pausa'){running=true;hideOverlay();timer=setInterval(tick,step)}else start()});
 $('pauseBtn').addEventListener('click',pause);$('restartBtn').addEventListener('click',()=>{clearInterval(timer);reset();start()});
 $('difficulty').addEventListener('change',e=>{step=Number(e.target.value);$('speedLabel').textContent=step===145?'Tranquila':step===88?'Rápida':'Normal';if(running){clearInterval(timer);timer=setInterval(tick,step)}});
