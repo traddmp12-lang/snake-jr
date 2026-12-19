@@ -410,7 +410,6 @@ if(['inferno','voltage','glacier'].includes(currentSkin)){
 }
 ctx.restore();
 }
-}
 $('skinSelect').addEventListener('change',e=>{
  const chosen=skins[e.target.value]?e.target.value:'emerald';
  if(!unlockedSkins.includes(chosen)){
