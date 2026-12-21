@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://traddmp12-lang.github.io/snake-jr/sitemap.xml
