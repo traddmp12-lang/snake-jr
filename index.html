@@ -514,7 +514,7 @@ $('skinStatus').textContent='Equipada: '+(skins[currentSkin]||skins.emerald).nam
 renderShop();
 $('claimDaily').addEventListener('click',claimDailyReward);
 renderDailyReward();
-$('mapGrid').querySelectorAll('[data-map]').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.map;if(!maps[id])return;currentMap=id;localStorage.setItem('diegoShelbyMap',id);$('mapGrid').querySelectorAll('[data-map]').forEach(item=>item.classList.toggle('active',item===button));$('mapDescription').textContent=maps[id].description;draw();mctx.clearRect(0,0,SIZE,SIZE)}));
+$('mapGrid').querySelectorAll('[data-map]').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.map;if(!maps[id])return;currentMap=id;localStorage.setItem('diegoShelbyMap',id);$('mapGrid').querySelectorAll('[data-map]').forEach(item=>item.classList.toggle('active',item===button));$('mapDescription').textContent=maps[id].description;renderBoss();draw();mctx.clearRect(0,0,SIZE,SIZE)}));
 $('mapGrid').querySelectorAll('[data-map]').forEach(button=>button.classList.toggle('active',button.dataset.map===currentMap));$('mapDescription').textContent=maps[currentMap].description;
 $('enterGame').addEventListener('click',()=>{$('premiumIntro').classList.add('dismissed');});
 $('startBtn').addEventListener('click',()=>{if(running===false&&!over&&$('overlayTitle').textContent==='Pausa'){running=true;hideOverlay();restartTimer()}else start()});
