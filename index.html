@@ -161,11 +161,21 @@ async function loadRanking(period=rankingPeriod){
  $('rankingWeekly').classList.toggle('active',period==='week');
  status.textContent='Actualizando clasificación…';list.replaceChildren();
  try{
-  const params=new URLSearchParams({select:'player_name,score',order:'score.desc,created_at.asc',limit:'10'});
+  const params=new URLSearchParams({select:'player_name,score',order:'score.desc,created_at.asc',limit:'1000'});
   if(period==='week')params.set('created_at','gte.'+new Date(Date.now()-7*24*60*60*1000).toISOString());
-  const response=await fetch(SUPABASE_URL+'/rest/v1/leaderboard?'+params.toString(),{headers:REST_HEADERS});
+  const response=await fetch(SUPABASE_URL+'/rest/v1/leaderboard?'+params.toString(),{headers:REST_HEADERS,cache:'no-store'});
   if(!response.ok)throw new Error('HTTP '+response.status);
-  const rows=await response.json();
+  const fetchedRows=await response.json();
+  // Evita mostrar nombres repetidos por diferencias de mayúsculas o espacios.
+  // Si hay registros antiguos duplicados, conserva solo la puntuación más alta.
+  const uniquePlayers=new Map();
+  fetchedRows.forEach(row=>{
+   const key=String(row.player_name||'').trim().toLocaleLowerCase('es-MX');
+   if(!key)return;
+   const previous=uniquePlayers.get(key);
+   if(!previous||Number(row.score)>Number(previous.score))uniquePlayers.set(key,row);
+  });
+  const rows=[...uniquePlayers.values()].sort((a,b)=>Number(b.score)-Number(a.score)).slice(0,10);
   if(!rows.length){const empty=document.createElement('li');empty.className='ranking-empty';empty.textContent=period==='week'?'Aún no hay puntuaciones esta semana. ¡Abre la competencia!':'Todavía no hay puntuaciones. ¡Sé el primero!';list.append(empty)}
   rows.forEach((row,index)=>{
    const li=document.createElement('li');
