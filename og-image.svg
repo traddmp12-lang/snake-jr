@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#05080d"/><stop offset=".55" stop-color="#142235"/><stop offset="1" stop-color="#080b10"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#b88b3c" stop-opacity=".34"/><stop offset="1" stop-color="#b88b3c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b5"/><stop offset=".45" stop-color="#d4a94f"/><stop offset="1" stop-color="#8a6125"/></linearGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="870" cy="310" r="390" fill="url(#glow)"/>
+<path d="M0 520 Q300 430 600 540 T1200 500" fill="none" stroke="#b88b3c" stroke-opacity=".22" stroke-width="2"/>
+<g fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M760 385 C650 350 675 220 790 205 C900 190 990 265 950 350 C920 415 820 430 765 390 C720 355 745 290 805 286 C850 283 875 315 865 345"/>
+  <path d="M865 345 C900 365 930 365 963 350"/>
+</g>
+<g fill="url(#gold)"><circle cx="824" cy="273" r="9"/><circle cx="829" cy="270" r="3" fill="#10151b"/></g>
+<g transform="translate(90 170)">
+  <text x="0" y="0" fill="#d9b66c" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="9">THE SHELBY EXPERIENCE</text>
+  <text x="0" y="135" fill="url(#gold)" font-family="Arial,sans-serif" font-size="92" font-weight="900" letter-spacing="2">DIEGO SHELBY</text>
+  <rect x="0" y="170" width="510" height="3" fill="url(#gold)"/>
+  <text x="0" y="235" fill="#f4e6c5" font-family="Arial,sans-serif" font-size="34" font-weight="700">EL JUEGO. TU LEYENDA.</text>
+  <text x="0" y="285" fill="#f4e6c5" font-family="Arial,sans-serif" font-size="34" font-weight="700">TU IMPERIO.</text>
+  <text x="0" y="360" fill="#b7c1cc" font-family="Arial,sans-serif" font-size="22">Mapas · Poderes · Jefes · Ranking</text>
+</g>
+<g transform="translate(890 465) rotate(-12)"><rect width="170" height="88" rx="9" fill="#163a2a" stroke="#d6b15c" stroke-width="4"/><circle cx="85" cy="44" r="28" fill="none" stroke="#d6b15c" stroke-width="3"/><text x="85" y="57" text-anchor="middle" fill="#e5c779" font-family="Arial" font-size="40" font-weight="bold">$</text></g>
+</svg>
