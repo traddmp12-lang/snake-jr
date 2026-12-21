@@ -10,7 +10,7 @@
 *{box-sizing:border-box}html{min-height:100%;overscroll-behavior:none}body{margin:0;min-height:100vh;min-height:100dvh;overscroll-behavior:none;background:radial-gradient(ellipse at 50% 0%,#17314a 0%,var(--bg) 55%);color:#f4f8fc;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
 button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:11px 16px;color:#eef7ff;background:#172a40;transition:.18s}button:hover{border-color:#5b8b9b;transform:translateY(-1px)}button:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .app{width:min(100%,760px)}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#a4ffb3,#35c9a4);color:#062018;font-size:25px;box-shadow:0 8px 30px #48d7b044}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--green);font-weight:800}.brand h1{font-size:clamp(22px,4vw,30px);margin:2px 0 0;letter-spacing:-.04em}.status{color:var(--muted);font-size:12px}
-.auth-panel{margin:0 0 14px;background:linear-gradient(145deg,#102a31,#0b1728);border:1px solid #286052;border-radius:18px;padding:15px 17px}.auth-panel h2{font-size:17px;margin:0 0 5px}.auth-panel p{font-size:12px;color:#b4c5d6;margin:0 0 11px}.auth-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.auth-input{min-width:0;width:100%;padding:10px 11px;border:1px solid #34506a;border-radius:10px;background:#091626;color:#f4f8fc;font:inherit}.auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.auth-actions button{padding:9px 12px;font-size:12px}.auth-account{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.auth-account[hidden],.auth-fields[hidden]{display:none}@media(max-width:560px){.auth-grid{grid-template-columns:1fr}.auth-panel{padding:13px}}.panel{background:linear-gradient(160deg,#12243aee,#0b1728f5);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,3vw,22px);box-shadow:0 24px 70px #0006}
+.panel{background:linear-gradient(160deg,#12243aee,#0b1728f5);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,3vw,22px);box-shadow:0 24px 70px #0006}
 .topbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat{background:#091626;border:1px solid #1d344b;border-radius:14px;padding:10px 13px}.stat span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.12em}.stat strong{display:block;font-size:23px;margin-top:2px;font-variant-numeric:tabular-nums}
 .board-wrap{position:relative;width:min(100%,min(68vh,540px));aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1px solid #29435a;background:#030a0f;margin:0 auto;display:block;touch-action:none;overscroll-behavior:contain}.board-wrap canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}#matrix{z-index:0;pointer-events:none;opacity:.72}#game{z-index:1;background:transparent}#matrix{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.58}#game{position:relative;z-index:1;background:transparent}
 .overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:22px;background:#06101dcc;backdrop-filter:blur(5px)}.overlay.hidden{display:none}.overlay-card{max-width:330px}.player-label{display:block;text-align:left;color:#b4c5d6;font-size:12px;margin:0 0 6px}.player-input{width:100%;padding:12px 13px;margin:0 0 12px;border:1px solid #34506a;border-radius:10px;background:#091626;color:#f4f8fc;font:inherit;outline:none}.player-input:focus{border-color:var(--green)}.overlay h2{font-size:clamp(24px,5vw,34px);margin:0 0 8px}.overlay p{color:#b4c5d6;line-height:1.55;margin:0 0 18px}.primary{background:linear-gradient(135deg,#a4ffb3,#42d9ae);border:0;color:#052018;font-weight:850;padding:13px 24px;box-shadow:0 8px 25px #48d7b033}
@@ -24,25 +24,8 @@ button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);bo
 <body>
 <main class="app">
 <header><div class="brand"><div class="logo">蛇</div><div><div class="eyebrow">ARCADE CLASSIC</div><h1>DIEGO SHELBY</h1></div></div><div class="status">Un clásico, con un nuevo brillo.</div></header>
-<section class="auth-panel" aria-live="polite">
-  <h2>🔐 Cuenta Shelby</h2>
-  <p id="accountStatus">Regístrate o inicia sesión para preparar tu cuenta personal.</p>
-  <div class="auth-fields" id="authFields">
-    <div class="auth-grid">
-      <input class="auth-input" id="authPlayerName" maxlength="20" autocomplete="nickname" placeholder="Nombre de jugador">
-      <input class="auth-input" id="authEmail" type="email" autocomplete="email" placeholder="Correo electrónico">
-      <input class="auth-input" id="authPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Contraseña (mínimo 6 caracteres)">
-    </div>
-    <div class="auth-actions">
-      <button class="primary" id="registerBtn" type="button">Crear cuenta</button>
-      <button id="loginBtn" type="button">Iniciar sesión</button>
-    </div>
-  </div>
-  <div class="auth-account" id="authAccount" hidden>
-    <strong id="accountEmail"></strong>
-    <button id="logoutBtn" type="button">Cerrar sesión</button>
-  </div>
-</section>
+<p class="status" style="margin:0 0 14px">🎮 Juega gratis: escribe tu nombre y listo. No necesitas crear una cuenta ni confirmar correos.</p>
+
 <section class="panel">
 <div class="topbar"><div class="stat"><span>Puntuación</span><strong id="score">0</strong></div><div class="stat"><span>Récord</span><strong id="best">0</strong></div><div class="stat"><span>Monedas 🪙</span><strong id="coins">0</strong></div><div class="stat"><span>Velocidad</span><strong id="speedLabel">Normal</strong></div></div>
 <section class="panel daily-panel" aria-live="polite"><div><div class="eyebrow">CLUB SHELBY</div><h2>🎁 Recompensa diaria</h2><p id="dailyMessage">Tu recompensa de hoy te está esperando.</p><span class="daily-streak" id="dailyStreak">🔥 Racha: 0 días</span></div><div class="daily-action"><strong class="daily-amount" id="dailyAmount">+50 🪙</strong><button class="primary" id="claimDaily" type="button">Reclamar</button></div></section>
@@ -58,7 +41,6 @@ button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);bo
 </main>
 <audio id="music" src="background-music.mp3" loop preload="metadata"></audio>
 <audio id="loseSound" src="faaah.mp3" preload="auto"></audio>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (()=>{
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
@@ -147,84 +129,6 @@ const SUPABASE_URL='https://nlbjepvqovrzxjuufeyj.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_Xdt5Fx6q7DzUFG9paMUzRA_gCyxmqzN';
 const REST_HEADERS={apikey:SUPABASE_ANON_KEY};
 let scoreSubmitted=false;
-let supabaseClient=null,currentAccount=null,accountProfile=null;
-function setAccountMessage(message){$('accountStatus').textContent=message}
-function showAccount(session){
- currentAccount=session?.user||null;
- $('authFields').hidden=!!currentAccount;
- $('authAccount').hidden=!currentAccount;
- $('accountEmail').textContent=currentAccount?.email||'';
- if(!currentAccount){
-  accountProfile=null;
-  setAccountMessage('Regístrate o inicia sesión para preparar tu cuenta personal.');
-  return;
- }
- setAccountMessage('Sesión iniciada. Cargando tu perfil…');
-}
-async function loadAccountProfile(){
- if(!supabaseClient||!currentAccount)return;
- const {data,error}=await supabaseClient.rpc('get_my_profile');
- if(error){setAccountMessage('Sesión iniciada, pero no se pudo cargar el perfil: '+error.message);return}
- accountProfile=data;
- if(data.player_name){
-  $('playerName').value=data.player_name;
-  localStorage.setItem('diegoShelbyPlayerName',data.player_name);
- }
- setAccountMessage('Conectado como '+(data.player_name||'Jugador')+'. Tu cuenta está lista.');
-}
-async function registerAccount(){
- const name=$('authPlayerName').value.trim().slice(0,20);
- const email=$('authEmail').value.trim();
- const password=$('authPassword').value;
- if(!name||!email||password.length<6){setAccountMessage('Escribe un nombre, un correo válido y una contraseña de al menos 6 caracteres.');return}
- $('registerBtn').disabled=true;
- try{
-  const {data,error}=await supabaseClient.auth.signUp({
-   email,password,
-   options:{emailRedirectTo:'https://traddmp12-lang.github.io/snake-jr/',data:{player_name:name}}
-  });
-  if(error)throw error;
-  if(data.session){
-   showAccount(data.session);await loadAccountProfile();
-  }else{
-   setAccountMessage('Cuenta creada. Revisa tu correo y confirma el registro antes de iniciar sesión.');
-  }
- }catch(error){setAccountMessage('No se pudo crear la cuenta: '+error.message)}
- finally{$('registerBtn').disabled=false}
-}
-async function loginAccount(){
- const email=$('authEmail').value.trim(),password=$('authPassword').value;
- if(!email||!password){setAccountMessage('Escribe tu correo y contraseña.');return}
- $('loginBtn').disabled=true;
- try{
-  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  showAccount(data.session);await loadAccountProfile();
- }catch(error){setAccountMessage('No se pudo iniciar sesión: '+error.message)}
- finally{$('loginBtn').disabled=false}
-}
-async function logoutAccount(){
- const {error}=await supabaseClient.auth.signOut();
- if(error){setAccountMessage('No se pudo cerrar sesión: '+error.message);return}
- showAccount(null);
-}
-if(window.supabase?.createClient){
- supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- supabaseClient.auth.onAuthStateChange((_event,session)=>{
-  showAccount(session);
-  if(session)setTimeout(()=>loadAccountProfile(),0);
- });
- supabaseClient.auth.getSession().then(({data,error})=>{
-  if(error){setAccountMessage('No se pudo comprobar la sesión: '+error.message);return}
-  showAccount(data.session);
-  if(data.session)loadAccountProfile();
- });
- $('registerBtn').addEventListener('click',registerAccount);
- $('loginBtn').addEventListener('click',loginAccount);
- $('logoutBtn').addEventListener('click',logoutAccount);
-}else{
- setAccountMessage('No se pudo cargar el sistema de cuentas. Recarga la página e inténtalo de nuevo.');
-}
 function playerName(){return $('playerName').value.trim().slice(0,20)}
 function savedPlayerName(){return localStorage.getItem('diegoShelbyPlayerName')||''}
 let rankingPeriod='all';
